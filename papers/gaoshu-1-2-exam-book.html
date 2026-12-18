@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>高等数学 1-2历年真题</title><style>
+@page { size: A4; margin: 12mm 12mm 12mm 12mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt; line-height: 1.7; color: #111; background: #fff; }
+h1, h2, h3, p, figure { margin: 0; }
+.cover { padding: 8mm 0 6mm; border-bottom: 2.2pt solid #111; margin-bottom: 8mm; }
+.cover .kind { font-size: 9pt; letter-spacing: .16em; color: #555; }
+.cover h1 { font-size: 24pt; letter-spacing: .06em; margin: 2mm 0 1.5mm; }
+.cover .sub { font-size: 10.5pt; color: #333; }
+.cover .tip { margin-top: 4mm; font-size: 9pt; color: #555; line-height: 1.8; }
+.cover .tip b { color: #111; }
+.sec { page-break-before: always; }
+.shead { border-bottom: 1pt solid #111; padding-bottom: 2mm; margin-bottom: 3mm; }
+.shead h2 { font-size: 14pt; letter-spacing: .04em; }
+.shead .meta { margin-top: 1mm; font-size: 8.8pt; color: #444; }
+.shead .meta b { color: #111; font-size: 10pt; }
+.pimg { margin: 0 0 4mm; text-align: center; page-break-inside: avoid; page-break-before: always; }
+.pimg.first { page-break-before: avoid; }
+.pimg img { display: block; width: auto; max-width: 100%; max-height: 246mm; height: auto; margin: 0 auto; border: .4pt solid #d9d9d9; background: #fff; }
+.pcap { margin-top: 1mm; font-size: 8pt; color: #777; letter-spacing: .04em; }
+.ansheet { page-break-before: always; }
+.ansheet > .ahead { border-bottom: 2pt solid #111; padding-bottom: 2.5mm; margin-bottom: 3mm; }
+.ansheet > .ahead h2 { font-size: 18pt; letter-spacing: .08em; }
+.ansheet > .ahead .note { margin-top: 1.5mm; font-size: 9pt; color: #555; line-height: 1.75; }
+.ablock { page-break-before: always; }
+.ablock.first { page-break-before: avoid; }
+.ablock h3 { font-size: 13pt; letter-spacing: .03em; padding-left: 2.5mm; border-left: 3pt solid #111; margin-bottom: 1mm; }
+.ablock .ameta { font-size: 8.8pt; color: #555; margin-bottom: 3mm; padding-left: 3mm; }
+.ablock .pimg img { max-height: 244mm; }
+.ablock.first .pimg.first img { max-height: 204mm; }
+.ablock .arow { display: flex; gap: 4pt; margin: 1.6mm 0; }
+.ablock .arow b { flex: none; min-width: 26pt; font-size: 10.5pt; }
+.ablock .arow p { flex: 1; white-space: pre-line; line-height: 1.8; }
+.ablock.textans .arow { page-break-inside: avoid; }
+@media screen {
+  body { max-width: 980px; margin: 0 auto; padding: 26px 20px 48px; }
+  .cover { padding-top: 4px; }
+  .sec { margin-top: 34px; padding-top: 26px; border-top: 1px solid #e5e5e5; }
+  .sec.first { border-top: 0; padding-top: 0; }
+  .pimg { margin-bottom: 18px; }
+  .pimg img { box-shadow: 0 1px 8px rgba(0,0,0,.10); }
+  .pcap { font-size: 12px; color: #888; }
+  .ansheet { margin-top: 40px; padding-top: 28px; border-top: 2px solid #111; }
+  .ablock { margin-top: 30px; }
+  .ablock.first { margin-top: 8px; }
+}
+
+/* 手机端留白收紧 + 点击图片放大查看 */
+@media screen and (max-width: 720px) {
+  body { padding: 14px 12px 40px; }
+  .cover h1 { font-size: 20pt; }
+}
+.zoom-tip { margin-top: 2.5mm; font-size: 8.8pt; color: #555; }
+.pimg img { cursor: zoom-in; }
+.pimg img[data-src] { aspect-ratio: 3 / 4; height: auto; background: #f3f2ee; }
+.zoom-ov { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; background: rgba(15, 15, 15, .94); }
+.zoom-ov[hidden] { display: none; }
+.zoom-bar { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 12px; background: rgba(0, 0, 0, .55); color: #eee; font: 12px/1.4 "Microsoft YaHei", "PingFang SC", sans-serif; }
+.zoom-info { margin-right: auto; overflow: hidden; color: #bbb; font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; }
+.zoom-bar button { min-width: 40px; height: 36px; padding: 0 11px; font-size: 13px; color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); border-radius: 4px; cursor: pointer; }
+.zoom-bar button:hover { background: rgba(255, 255, 255, .24); }
+.zoom-scroll { flex: 1; overflow: auto; padding: 10px; text-align: center; -webkit-overflow-scrolling: touch; }
+.zoom-scroll img { display: block; width: auto; max-width: none !important; max-height: none !important; height: auto; margin: 0 auto; background: #fff; box-shadow: 0 4px 24px rgba(0, 0, 0, .5); cursor: default; }
+body.zoom-open { overflow: hidden; }
+@media print { .zoom-ov, .zoom-tip { display: none !important; } }
+</style></head><body><div class="cover">
+  <p class="kind">西南石油大学 · 期末复习站 · 原卷照片版</p>
+  <h1>高等数学 1-2历年真题</h1>
+  <p class="sub">2024 / 2023 / 2022 / 2021 / 2020 / 2018 级 共 6 套 · 每套 100 分 · 103 道题 · 原卷 + 官方参考答案与评分标准</p>
+  <p class="tip">
+    <b>本册说明</b><br>
+    · 2024、2023、2022、2021、2020、2018 级各 1 套，原卷直接用理学院公众号「历年试题公开」原图，不重打文字。<br>
+    · 答案全部是「历年试题参考答案」官方《参考答案和评分标准》原图；索引把 2018 级标为“无”，但该篇推文后半就是官方答案（5 张），已一并收录。<br>
+    · 卷面：2024 级 单选 5×4 + 填空 5×4 + 计算 6×8 + 应用 12；2023 级 填空 5×4 + 单选 5×4 + 计算 3×8+2×9 + 综合 10+8；2022 级 填空 5×4 + 单选 5×4 + 计算 5×8 + 综合 2×10；2021 级 填空 5×4 + 单选 5×4 + 计算 5×6 + 综合应用 2×10 + 证明 10；2020 级 填空 5×4 + 单选 5×4 + 计算 4×6 + 综合 8/8/10/10；2018 级 单选 10×4 + 解答 6 题（12/8/10/10/12/8）。<br>
+    · 2020 级官方答案三.4 把幂级数写成 (x−2)^{2n+1}（原卷为 (x−2)^{2n−1}），收敛半径与收敛域结论不变；2020 级二.5 官方给 B。均按原图保留。<br>
+    · 照片原件存于 <code>papers/gaoshu-1-2/</code>。仅供本校同学期末复习交流使用，非商业用途。
+  </p>
+</div><section class="sec first"><div class="shead"><h2>2024 级《高等数学（I-2）》期末试题（第一套）</h2><p class="meta"><b>卷面 100 分</b>　单选 5×4 + 填空 5×4 + 计算 6×8 + 应用 12 · 共 17 题 · 原卷 2 图 · 附官方参考答案</p></div><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2024-e1.png" alt="2024 级高等数学 1-2 试卷第 1 张" style="width:186mm"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2024-e2.png" alt="2024 级高等数学 1-2 试卷第 2 张" style="width:151.9mm"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2023 级《高等数学（I-2）》期末试题（第一套）</h2><p class="meta"><b>卷面 100 分</b>　填空 5×4 + 单选 5×4 + 计算 3×8+2×9 + 综合 10+8 · 共 17 题 · 原卷 3 图 · 附官方参考答案</p></div><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2023-e1.jpg" alt="2023 级高等数学 1-2 试卷第 1 张" style="width:186mm"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2023-e2.png" alt="2023 级高等数学 1-2 试卷第 2 张" style="width:163.1mm"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2023-e3.png" alt="2023 级高等数学 1-2 试卷第 3 张" style="width:186mm"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2022 级《高等数学（I-2）》期末试题（第一套）</h2><p class="meta"><b>卷面 100 分</b>　填空 5×4 + 单选 5×4 + 计算 5×8 + 综合 2×10 · 共 17 题 · 原卷 2 图 · 附官方参考答案</p></div><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2022-e1.jpg" alt="2022 级高等数学 1-2 试卷第 1 张" style="width:186mm"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2022-e2.png" alt="2022 级高等数学 1-2 试卷第 2 张" style="width:150.9mm"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2021 级《高等数学（I-2）》期末试题（第一套）</h2><p class="meta"><b>卷面 100 分</b>　填空 5×4 + 单选 5×4 + 计算 5×6 + 综合应用 2×10 + 证明 10 · 共 18 题 · 原卷 3 图 · 附官方参考答案</p></div><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2021-e1.jpg" alt="2021 级高等数学 1-2 试卷第 1 张" style="width:186mm"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2021-e2.png" alt="2021 级高等数学 1-2 试卷第 2 张" style="width:168.1mm"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2021-e3.png" alt="2021 级高等数学 1-2 试卷第 3 张" style="width:186mm"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2020 级《高等数学（I-2）》期末试题（第一套）</h2><p class="meta"><b>卷面 100 分</b>　填空 5×4 + 单选 5×4 + 计算 4×6 + 综合 8 / 8 / 10 / 10 · 共 18 题 · 原卷 2 图 · 附官方参考答案</p></div><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2020-e1.jpg" alt="2020 级高等数学 1-2 试卷第 1 张" style="width:186mm"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2020-e2.jpg" alt="2020 级高等数学 1-2 试卷第 2 张" style="width:186mm"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2018 级《高等数学（I-2）》期末试题（第一套）</h2><p class="meta"><b>卷面 100 分</b>　单选 10×4 + 解答 6 题（12/8/10/10/12/8）· 共 16 题 · 原卷 3 图 · 附官方《参考答案和评分标准》</p></div><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2018-e1.png" alt="2018 级高等数学 1-2 试卷第 1 张" style="width:158.5mm"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2018-e2.png" alt="2018 级高等数学 1-2 试卷第 2 张" style="width:155.8mm"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2018-e3.png" alt="2018 级高等数学 1-2 试卷第 3 张" style="width:186mm"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></section><div class="ansheet"><div class="ahead"><h2>参考答案</h2><p class="note">6 套均为官方《参考答案和评分标准》原图（2018 级答案在原试题推文后半，其余 5 套来自「历年试题参考答案」）。</p></div><div class="ablock first"><h3>2024 级 第一套（官方参考答案与评分标准）</h3><p class="ameta">官方原图 2 张 路 选择题 C B B D C；填空 6. y=C₁cos x+C₂sin x+x；7. x+2y−4=0；8. ½(1−e^{−4})；9. 8π；10. 0（已与官方答案核对一致）</p><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2024-a1.jpg" alt="2024 级官方答案第 1 张" style="width:143.1mm"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2024-a2.jpg" alt="2024 级官方答案第 2 张" style="width:185.3mm"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></div><div class="ablock"><h3>2023 级 第一套（官方参考答案与评分标准）</h3><p class="ameta">官方原图 2 张 路 填空 1. 0；2. 3；3. −z/x；4. 16π；5. 1；选择 C C A D B</p><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2023-a1.jpg" alt="2023 级官方答案第 1 张" style="width:143.6mm"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2023-a2.png" alt="2023 级官方答案第 2 张" style="width:186mm"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></div><div class="ablock"><h3>2022 级 第一套（官方参考答案与评分标准）</h3><p class="ameta">官方原图 2 张 路 A 卷：填空 1. 2；2. 2xy dx+x²dy；3. 14√2π/3；4. x²/(1−x)；5. 3；选择 B D A B D（答案页同时给出 B 卷填空，选择仅 A 卷）</p><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2022-a1.jpg" alt="2022 级官方答案第 1 张" style="width:145.2mm"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2022-a2.png" alt="2022 级官方答案第 2 张" style="width:161.3mm"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></div><div class="ablock"><h3>2021 级 第一套（官方参考答案与评分标准）</h3><p class="ameta">官方原图 2 张 路 A 卷：填空 1. −1/6；2. −3/2；3. e^x−x−1；4. 8π；5. 2；选择 1. B 2. C 3. A 4. A 5. B</p><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2021-a1.jpg" alt="2021 级官方答案第 1 张" style="width:141.7mm"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2021-a2.png" alt="2021 级官方答案第 2 张" style="width:165.1mm"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></div><div class="ablock"><h3>2020 级 第一套（官方参考答案与评分标准）</h3><p class="ameta">官方原图 3 张 路 填空 1. 0；2. 5√2；3. π；4. dx；5. 1；选择 1. A 2. D 3. C 4. A 5. B（二.5 官方给 B，按原图保留）</p><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2020-a1.jpg" alt="2020 级官方答案第 1 张" style="width:147.2mm"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2020-a2.png" alt="2020 级官方答案第 2 张" style="width:148.6mm"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2020-a3.png" alt="2020 级官方答案第 3 张" style="width:174.2mm"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></div><div class="ablock"><h3>2018 级 第一套（官方参考答案与评分标准）</h3><p class="ameta">索引标“无”，但原推文文末就是官方《参考答案和评分标准》原图 5 张 路 选择 C B A A B C D C D C；11. f(x)=e^x(1−3cos 2x)；12. z=4−x²−y²，法线 (x−1)/2=(y−1)/2=(z−2)/1；13. 长、宽 ∛2·a，高 ∛2·a/2；14. π(e−1)，面密度 e^{x²+y²} 的薄片质量；15. e^{−2}−e²；16. S(x)=ln2−ln(2−x)</p><figure class="pimg first"><img decoding="async" data-src="gaoshu-1-2/2018-a1.png" alt="2018 级官方答案第 1 张" style="width:170.4mm"><figcaption class="pcap">第 1 张 / 共 5 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2018-a2.png" alt="2018 级官方答案第 2 张" style="width:186mm"><figcaption class="pcap">第 2 张 / 共 5 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2018-a3.png" alt="2018 级官方答案第 3 张" style="width:186mm"><figcaption class="pcap">第 3 张 / 共 5 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2018-a4.png" alt="2018 级官方答案第 4 张" style="width:186mm"><figcaption class="pcap">第 4 张 / 共 5 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="gaoshu-1-2/2018-a5.png" alt="2018 级官方答案第 5 张" style="width:186mm"><figcaption class="pcap">第 5 张 / 共 5 张</figcaption></figure></div></div>
+<script>
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.pimg img'));
+  if (!imgs.length) return;
+  function loadImg(im) {
+    if (im.getAttribute('src')) return;
+    var s = im.getAttribute('data-src');
+    if (!s) return;
+    im.addEventListener('load', function () { im.removeAttribute('data-src'); });
+    im.src = s;
+  }
+  window.__loadAllImgs = function () { imgs.forEach(loadImg); };
+  window.addEventListener('beforeprint', function () { imgs.forEach(loadImg); });
+  function checkImgs() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    imgs.forEach(function (im) {
+      if (im.getAttribute('src')) return;
+      var r = im.getBoundingClientRect();
+      if (r.top < vh + 800 && r.bottom > -800) loadImg(im);
+    });
+  }
+  window.setTimeout(checkImgs, 120);
+  window.addEventListener('load', function () { window.setTimeout(checkImgs, 0); });
+  window.addEventListener('scroll', checkImgs, { passive: true });
+  window.addEventListener('resize', checkImgs);
+  var cover = document.querySelector('.cover');
+  if (cover) {
+    var tip = document.createElement('p');
+    tip.className = 'zoom-tip';
+    tip.textContent = '提示：点击任一试卷 / 答案图片可放大查看，支持拖动与缩放。';
+    cover.appendChild(tip);
+  }
+  var ov = document.createElement('div');
+  ov.className = 'zoom-ov'; ov.hidden = true;
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', '图片放大查看');
+  ov.innerHTML = '<div class="zoom-bar"><span class="zoom-info"></span><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="in" aria-label="放大">＋</button><button type="button" data-z="close">关闭 ✕</button></div><div class="zoom-scroll"><img alt=""></div>';
+  document.body.appendChild(ov);
+  var imgEl = ov.querySelector('img'), info = ov.querySelector('.zoom-info'), scroller = ov.querySelector('.zoom-scroll');
+  var cur = null, w = 0;
+  function apply() {
+    if (!cur) return;
+    imgEl.style.width = w + 'px';
+    var nw = cur.naturalWidth || w, nh = cur.naturalHeight || 0;
+    info.textContent = Math.round(w / nw * 100) + '% · 原图 ' + nw + (nh ? '×' + nh : '');
+  }
+  function open(src, alt) {
+    cur = src; imgEl.alt = alt || '';
+    var nw = src.naturalWidth || 1200;
+    w = Math.min(2600, Math.max(nw, 1200));
+    imgEl.onload = apply;
+    imgEl.src = src.currentSrc || src.src;
+    apply();
+    ov.hidden = false;
+    document.body.classList.add('zoom-open');
+    scroller.scrollTop = 0;
+    scroller.scrollLeft = Math.max(0, (w - scroller.clientWidth) / 2);
+    ov.querySelector('[data-z="close"]').focus();
+  }
+  function close() {
+    if (ov.hidden) return;
+    ov.hidden = true; imgEl.removeAttribute('src'); cur = null;
+    document.body.classList.remove('zoom-open');
+  }
+  function zoom(f) {
+    if (!cur) return;
+    w = Math.min(4000, Math.max(320, Math.round(w * f)));
+    apply();
+  }
+  imgs.forEach(function (im) {
+    im.setAttribute('tabindex', '0');
+    im.setAttribute('role', 'button');
+    im.setAttribute('aria-label', (im.alt || '试卷图片') + '，点击放大');
+    im.addEventListener('click', function () { if (!im.getAttribute('src')) { loadImg(im); return; } open(im, im.alt); });
+    im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!im.getAttribute('src')) { loadImg(im); return; } open(im, im.alt); } });
+  });
+  ov.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-z]') : null;
+    if (b) {
+      var z = b.getAttribute('data-z');
+      if (z === 'in') zoom(1.25); else if (z === 'out') zoom(0.8); else close();
+      return;
+    }
+    if (e.target === scroller) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (ov.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === '+' || e.key === '=') zoom(1.25);
+    else if (e.key === '-') zoom(0.8);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>大学物理 1-2历年真题</title><style>
+@page { size: A4; margin: 12mm 12mm 12mm 12mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt; line-height: 1.7; color: #111; background: #fff; }
+h1, h2, h3, p, figure { margin: 0; }
+.cover { padding: 8mm 0 6mm; border-bottom: 2.2pt solid #111; margin-bottom: 8mm; }
+.cover .kind { font-size: 9pt; letter-spacing: .16em; color: #555; }
+.cover h1 { font-size: 24pt; letter-spacing: .06em; margin: 2mm 0 1.5mm; }
+.cover .sub { font-size: 10.5pt; color: #333; }
+.cover .tip { margin-top: 4mm; font-size: 9pt; color: #555; line-height: 1.8; }
+.cover .tip b { color: #111; }
+.sec { page-break-before: always; }
+.shead { border-bottom: 1pt solid #111; padding-bottom: 2mm; margin-bottom: 3mm; }
+.shead h2 { font-size: 14pt; letter-spacing: .04em; }
+.shead .meta { margin-top: 1mm; font-size: 8.8pt; color: #444; }
+.shead .meta b { color: #111; font-size: 10pt; }
+.pimg { margin: 0 0 4mm; text-align: center; page-break-inside: avoid; page-break-before: always; }
+.pimg.first { page-break-before: avoid; }
+.pimg img { display: block; width: auto; max-width: 100%; max-height: 246mm; height: auto; margin: 0 auto; border: .4pt solid #d9d9d9; background: #fff; }
+.pcap { margin-top: 1mm; font-size: 8pt; color: #777; letter-spacing: .04em; }
+.ansheet { page-break-before: always; }
+.ansheet > .ahead { border-bottom: 2pt solid #111; padding-bottom: 2.5mm; margin-bottom: 3mm; }
+.ansheet > .ahead h2 { font-size: 18pt; letter-spacing: .08em; }
+.ansheet > .ahead .note { margin-top: 1.5mm; font-size: 9pt; color: #555; line-height: 1.75; }
+.ablock { page-break-before: always; }
+.ablock.first { page-break-before: avoid; }
+.ablock h3 { font-size: 13pt; letter-spacing: .03em; padding-left: 2.5mm; border-left: 3pt solid #111; margin-bottom: 1mm; }
+.ablock .ameta { font-size: 8.8pt; color: #555; margin-bottom: 3mm; padding-left: 3mm; }
+.ablock .pimg img { max-height: 244mm; }
+.ablock.first .pimg.first img { max-height: 204mm; }
+.ablock .arow { display: flex; gap: 4pt; margin: 1.6mm 0; }
+.ablock .arow b { flex: none; min-width: 26pt; font-size: 10.5pt; }
+.ablock .arow p { flex: 1; white-space: pre-line; line-height: 1.8; }
+.ablock.textans .arow { page-break-inside: avoid; }
+@media screen {
+  body { max-width: 980px; margin: 0 auto; padding: 26px 20px 48px; }
+  .cover { padding-top: 4px; }
+  .sec { margin-top: 34px; padding-top: 26px; border-top: 1px solid #e5e5e5; }
+  .sec.first { border-top: 0; padding-top: 0; }
+  .pimg { margin-bottom: 18px; }
+  .pimg img { box-shadow: 0 1px 8px rgba(0,0,0,.10); }
+  .pcap { font-size: 12px; color: #888; }
+  .ansheet { margin-top: 40px; padding-top: 28px; border-top: 2px solid #111; }
+  .ablock { margin-top: 30px; }
+  .ablock.first { margin-top: 8px; }
+}
+
+/* 手机端留白收紧 + 点击图片放大查看 */
+@media screen and (max-width: 720px) {
+  body { padding: 14px 12px 40px; }
+  .cover h1 { font-size: 20pt; }
+}
+.zoom-tip { margin-top: 2.5mm; font-size: 8.8pt; color: #555; }
+.pimg img { cursor: zoom-in; }
+.pimg img[data-src] { aspect-ratio: 3 / 4; height: auto; background: #f3f2ee; }
+.zoom-ov { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; background: rgba(15, 15, 15, .94); }
+.zoom-ov[hidden] { display: none; }
+.zoom-bar { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 12px; background: rgba(0, 0, 0, .55); color: #eee; font: 12px/1.4 "Microsoft YaHei", "PingFang SC", sans-serif; }
+.zoom-info { margin-right: auto; overflow: hidden; color: #bbb; font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; }
+.zoom-bar button { min-width: 40px; height: 36px; padding: 0 11px; font-size: 13px; color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); border-radius: 4px; cursor: pointer; }
+.zoom-bar button:hover { background: rgba(255, 255, 255, .24); }
+.zoom-scroll { flex: 1; overflow: auto; padding: 10px; text-align: center; -webkit-overflow-scrolling: touch; }
+.zoom-scroll img { display: block; width: auto; max-width: none !important; max-height: none !important; height: auto; margin: 0 auto; background: #fff; box-shadow: 0 4px 24px rgba(0, 0, 0, .5); cursor: default; }
+body.zoom-open { overflow: hidden; }
+@media print { .zoom-ov, .zoom-tip { display: none !important; } }
+</style></head><body><div class="cover">
+  <p class="kind">西南石油大学 · 期末复习站 · 原卷照片版</p>
+  <h1>大学物理 1-2历年真题</h1>
+  <p class="sub">第一套（未标年级）+ 2022 级 + 2023 级 共 3 套 · 每套 100 分 · 66 道题 · 原卷照片 + 官方答案（2022、2023 级）</p>
+  <p class="tip">
+    <b>本册说明</b><br>
+    · 第一套为本人提供的原卷照片，照片未显示年级与课程号；第二套 = 2022 级、第三套 = 2023 级，取自理学院公众号「历年试题公开」原卷，三套均不重打文字。<br>
+    · 第二套、第三套答案用「历年试题参考答案」官方原图（2022 级含标答试卷页 + 分步评分；2023 级含选择答案 + 分步评分）。第一套无官方答案，文末为 AI 整理参考解答（非评分标准，已复核）。<br>
+    · 卷面：每套单选 15×3 = 45 分 + 计算/简答 7 题 55 分 = 100 分、22 题。2023 级简答题为“两木相摩而燃”，2022 级为“两种产生磁场的方法”与“火箭推进”。<br>
+    · 三套均未考波动光学与量子部分；照片原件存于 <code>papers/physics-2/</code>。仅供本校同学期末复习交流使用，非商业用途。
+  </p>
+</div><section class="sec first"><div class="shead"><h2>《大学物理 1-2》期末试题 · 第一套（未标年级）</h2><p class="meta"><b>卷面 100 分</b>　单选 15×3 + 计算/简答 7 题 55 分 · 共 22 题 · 原卷 4 图（本人提供照片）· 无官方答案（文末附 AI 参考解答）</p></div><figure class="pimg first"><img decoding="async" data-src="physics-2/set1-e1.jpg" alt="第一套大学物理 1-2 试卷第 1 张" style="width:141.2mm"><figcaption class="pcap">第 1 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/set1-e2.jpg" alt="第一套大学物理 1-2 试卷第 2 张" style="width:132.1mm"><figcaption class="pcap">第 2 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/set1-e3.jpg" alt="第一套大学物理 1-2 试卷第 3 张" style="width:143mm"><figcaption class="pcap">第 3 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/set1-e4.jpg" alt="第一套大学物理 1-2 试卷第 4 张" style="width:186mm"><figcaption class="pcap">第 4 张 / 共 4 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2022 级《大学物理 I-2》期末试题（第二套）</h2><p class="meta"><b>卷面 100 分</b>　单选 15×3 + 计算/简答 7 题 55 分 · 共 22 题 · 原卷 4 图 · 附官方参考答案</p></div><figure class="pimg first"><img decoding="async" data-src="physics-2/2022-e1.png" alt="2022 级大学物理 1-2 试卷第 1 张" style="width:186mm"><figcaption class="pcap">第 1 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2022-e2.jpg" alt="2022 级大学物理 1-2 试卷第 2 张" style="width:153.3mm"><figcaption class="pcap">第 2 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2022-e3.png" alt="2022 级大学物理 1-2 试卷第 3 张" style="width:148.2mm"><figcaption class="pcap">第 3 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2022-e4.jpg" alt="2022 级大学物理 1-2 试卷第 4 张" style="width:147.7mm"><figcaption class="pcap">第 4 张 / 共 4 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2023 级《大学物理 I-2》期末试题（第三套）</h2><p class="meta"><b>卷面 100 分</b>　单选 15×3 + 计算/简答 7 题 55 分 · 共 22 题 · 原卷 5 图（第 10 题选项单独一条）· 附官方参考答案与评分标准</p></div><figure class="pimg first"><img decoding="async" data-src="physics-2/2023-e1.png" alt="2023 级大学物理 1-2 试卷第 1 张" style="width:186mm"><figcaption class="pcap">第 1 张 / 共 5 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-e2.png" alt="2023 级大学物理 1-2 试卷第 2 张" style="width:150.9mm"><figcaption class="pcap">第 2 张 / 共 5 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-e3.png" alt="2023 级大学物理 1-2 试卷第 3 张" style="width:186mm"><figcaption class="pcap">第 3 张 / 共 5 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-e4.png" alt="2023 级大学物理 1-2 试卷第 4 张" style="width:146.3mm"><figcaption class="pcap">第 4 张 / 共 5 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-e5.png" alt="2023 级大学物理 1-2 试卷第 5 张" style="width:146.7mm"><figcaption class="pcap">第 5 张 / 共 5 张</figcaption></figure></section><div class="ansheet"><div class="ahead"><h2>参考答案</h2><p class="note">第二套（2022 级）、第三套（2023 级）为官方参考答案原图；第一套无官方答案，为 AI 整理的参考解答（非官方，仅供对照）。</p></div><div class="ablock textans first"><h3>第一套（未标年级）参考解答（AI 整理 · 非官方）</h3><p class="ameta">本人照片卷未附官方答案；以下为 AI 整理的选择题答案与计算题参考过程，已逐题复核，不是评分标准</p><div class="arow"><b>一、</b><p>〔参考〕1. A。均匀电场中，穿过半球面的电通量等于 E 乘以它在垂直 E 方向上的投影面积 πR²（即底面圆面积），故 Φ = πR²E。
+2. A。U_ab = ∫_a^b E·dl = E·(r_a − r_b) = 400×(3−1) + 600×(2−0) = 2000 V。
+3. D。两球连导线后等势：Q/(4πε₀R) = q/(4πε₀r) ⇒ Q/q = R/r；面密度 σ = Q/(4πR²)，故 σ_R/σ_r = (R/r)(r²/R²) = r/R。
+4. C。安培环路定理 ∮_L B·dl = μ₀ΣI内：环流为零 ⇒ 环路所包围电流的代数和为零。但 B 由全部电流（含环外）产生，环流为零不表示 B 处处为零，故 A、B、D 错。
+5. C。圆环部分在 O 点 B₁ = μ₀I/(2R)（图中圆环电流为顺时针，入纸面）；直导线部分 B₂ = μ₀I/(2πR)（电流向右，在 O 点出纸面）。两者反向：B = μ₀I/(2R) − μ₀I/(2πR) = (μ₀I/(2R))(1 − 1/π)。
+6. C。位移电流无热效应（A 错）；位移电流的磁效应服从推广的安培环路定理（B 错）；涡旋电场非保守、不能引入电势（C 对，D 错）。
+7. C。|ε| = L|ΔI/Δt| = 0.25 × (2/(1/16)) = 0.25×32 = 8.0 V。
+8. B。W = ½LI² ⇒ L = 2W/I² = 2×1.0/2² = 0.5 H。
+9. A。W = Q²/(2C)，Q 相同 ⇒ W ∝ 1/C ⇒ W₁:W₂ = C₂:C₁ = 2:1。
+10. B。均匀磁介质中 B = μH（即 H = B/μ）；A、C、D 均正确。
+11. B。同种气体温度越高，速率分布曲线峰值越低、越向大速率方向移动；曲线 2 的峰值低于曲线 1 且偏右 ⇒ T₂ &gt; T₁。
+12. C。两过程初末态相同 ⇒ ΔU 相同；Q = ΔU + W。adb 为上凸路径、acb 为下凹路径且 a→b 体积增大，W_adb &gt; W_acb ⇒ Q₂ &gt; Q₁，即 Q₁ &lt; Q₂。
+13. B。区间 [v₁, v₂] 内速率平方的平均值 = ∫_{v₁}^{v₂} v²f(v)dv ÷ ∫_{v₁}^{v₂} f(v)dv。
+14. B。T₁ = 327 + 273 = 600 K，T₂ = 27 + 273 = 300 K，η = 1 − T₂/T₁ = 0.5；W = ηQ吸 = 0.5×2000 = 1000 J。
+15. B。v̄ ∝ √T ⇒ 2v̄₀；Z̄ ∝ n v̄（V 不变、n 不变）⇒ 2Z̄₀；λ̄ = 1/(√2πd²n) 与 T 无关 ⇒ λ̄₀。</p></div><div class="arow"><b>二、</b><p>〔参考〕T = 27 + 273 = 300 K。
+① 氢气为双原子分子，但平均平动动能只与 T 有关：ε̄_t = (3/2)kT = 1.5 × 1.38×10⁻²³ × 300 = 6.21×10⁻²¹ J。
+② 由 p = nkT：n = p/(kT) = 1.0×10⁵/(1.38×10⁻²³×300) ≈ 2.42×10²⁵ m⁻³。</p></div><div class="arow"><b>三、</b><p>〔参考〕在距直导线 r 处取宽 dr、长 l 的细条（与导线平行），该处 B = μ₀I/(2πr)，B 垂直框面。
+dΦ = B·l dr = μ₀Il/(2πr) dr。
+Φ = ∫_a^{a+b} μ₀Il/(2πr) dr = μ₀Il/(2π) · ln((a+b)/a)。</p></div><div class="arow"><b>四、</b><p>〔参考〕① 球外（r ≥ R）：取半径 r 的同心球面为高斯面，∮E·dS = E·4πr² = q内/ε₀，q内 = (4/3)πR³ρ₀。
+E外 = ρ₀R³/(3ε₀r²)，方向沿径向（ρ₀ &gt; 0 时向外）。
+② 球内（r &lt; R）：高斯面内 q内 = (4/3)πr³ρ₀，E·4πr² = (4/3)πr³ρ₀/ε₀ ⇒ E内 = ρ₀r/(3ε₀)，方向沿径向。
+③ 球心电势（U∞ = 0）：U₀ = ∫₀^R E内 dr + ∫_R^∞ E外 dr = ∫₀^R ρ₀r/(3ε₀)dr + ∫_R^∞ ρ₀R³/(3ε₀r²)dr = ρ₀R²/(6ε₀) + ρ₀R²/(3ε₀) = ρ₀R²/(2ε₀)。</p></div><div class="arow"><b>五、</b><p>〔参考〕氮气为双原子刚性分子：i = 5，C_V = (5/2)R，C_p = (7/2)R。各态参量：a(25×10⁻³ m³, 2×10⁵ Pa)、b(25×10⁻³, 6×10⁵)、c(50×10⁻³, 3×10⁵)（b→c 等温：p_cV_c = p_bV_b）、d(50×10⁻³, 2×10⁵)。
+① a→b 等容：Q_ab = νC_V(T_b − T_a) = (5/2)V_a(p_b − p_a) = 2.5×25×10⁻³×4×10⁵ = 2.5×10⁴ J（吸热）。
+b→c 等温：Q_bc = νRT_b ln(V_c/V_b) = p_bV_b ln 2 = 6×10⁵×25×10⁻³×0.6931 ≈ 1.04×10⁴ J（吸热）。
+c→d 等容：Q_cd = (5/2)V_c(p_d − p_c) = 2.5×50×10⁻³×(2−3)×10⁵ = −1.25×10⁴ J（放热）。
+d→a 等压：Q_da = νC_p(T_a − T_d) = (7/2)p_d(V_a − V_d) = 3.5×2×10⁵×(25−50)×10⁻³ = −1.75×10⁴ J（放热）。
+② Q吸 = Q_ab + Q_bc ≈ 3.54×10⁴ J，|Q放| = 1.25×10⁴ + 1.75×10⁴ = 3.00×10⁴ J。
+W净 = Q吸 − |Q放| ≈ 5.40×10³ J（也可直接算：W = W_bc + W_da = 1.0397×10⁴ − 5×10³ = 5.397×10³ J）。
+η = W净/Q吸 = 5.397×10³/3.5397×10⁴ ≈ 15.2%。</p></div><div class="arow"><b>六、</b><p>〔参考〕① 线框下落时沿竖直方向（平行于圆柱面轴线）平移，框上各点到轴线的水平距离 ρ 不变，故各点 B = μ₀I/(2πρ) 不随下落改变，穿过线框的磁通量 Φ 不变。
+由法拉第电磁感应定律，线框总电动势 ε = −dΦ/dt = 0。
+② 下落 H 后速度 v = √(2gH)，方向竖直向下。圆柱面外磁场 B = μ₀I/(2πρ) 垂直于纸面。AB 段水平（长 2R），沿 AB 积分：v×B 沿水平方向（指向 A），故
+ε_AB = ∫_A^B (v×B)·dl = v·(μ₀I/(2π))∫_a^{a+2R} dx/x = μ₀Iv/(2π)·ln((a+2R)/a) = μ₀I√(2gH)/(2π)·ln((a+2R)/a)。
+方向：由 B 指向 A（若 I 向上；I 向下则反向）。（AB 段的这部分电动势与半圆弧上的电动势大小相等、沿回路方向相反，总电动势为零。）</p></div><div class="arow"><b>七、</b><p>〔参考〕取半径 r、宽 dr 的细圆环，带电量 dq = σ·2πr dr。圆盘转动时该环等效为圆电流：dI = dq/T = dq·ω/(2π) = σωr dr。
+圆电流在盘心磁场 dB = μ₀dI/(2r) = μ₀σωdr/2。
+B = ∫₀^R μ₀σω/2 dr = μ₀σωR/2，方向沿转轴（由右手螺旋确定）。</p></div><div class="arow"><b>八、</b><p>〔参考〕① T = T₀。理由：绝热（Q = 0）且向真空自由膨胀（外界无气体对抗，W = 0），由热力学第一定律 ΔU = Q − W = 0；理想气体内能只由温度决定，故温度不变。
+② 终态与初态同温、同物质的量：p₀V₀ = p·2V₀ ⇒ p = p₀/2。
+注意：自由膨胀是不可逆过程，不能用绝热准静态方程 pV^γ = 常量；该过程虽温度不变，但熵增加。</p></div></div><div class="ablock"><h3>第二套 · 2022 级（官方参考答案）</h3><p class="ameta">官方原图 7 张：第 1–3 张为带答案的试卷（选择题括号内为官方答案），第 4–7 张为计算/简答分步解答与评分</p><figure class="pimg first"><img decoding="async" data-src="physics-2/2022-a1.png" alt="2022 级官方参考答案第 1 张" style="width:186mm"><figcaption class="pcap">第 1 张 / 共 7 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2022-a2.png" alt="2022 级官方参考答案第 2 张" style="width:129.4mm"><figcaption class="pcap">第 2 张 / 共 7 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2022-a3.png" alt="2022 级官方参考答案第 3 张" style="width:130.9mm"><figcaption class="pcap">第 3 张 / 共 7 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2022-a4.jpg" alt="2022 级官方参考答案第 4 张" style="width:124.6mm"><figcaption class="pcap">第 4 张 / 共 7 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2022-a5.png" alt="2022 级官方参考答案第 5 张" style="width:125.2mm"><figcaption class="pcap">第 5 张 / 共 7 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2022-a6.png" alt="2022 级官方参考答案第 6 张" style="width:119.4mm"><figcaption class="pcap">第 6 张 / 共 7 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2022-a7.png" alt="2022 级官方参考答案第 7 张" style="width:186mm"><figcaption class="pcap">第 7 张 / 共 7 张</figcaption></figure></div><div class="ablock"><h3>第三套 · 2023 级（官方参考答案与评分标准）</h3><p class="ameta">官方原图 8 张：选择答案 + 计算题分步评分标准 + 简答题非标准答案要点</p><figure class="pimg first"><img decoding="async" data-src="physics-2/2023-a1.png" alt="2023 级官方参考答案第 1 张" style="width:186mm"><figcaption class="pcap">第 1 张 / 共 8 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-a2.jpg" alt="2023 级官方参考答案第 2 张" style="width:120.2mm"><figcaption class="pcap">第 2 张 / 共 8 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-a3.png" alt="2023 级官方参考答案第 3 张" style="width:171mm"><figcaption class="pcap">第 3 张 / 共 8 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-a4.jpg" alt="2023 级官方参考答案第 4 张" style="width:119.7mm"><figcaption class="pcap">第 4 张 / 共 8 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-a5.png" alt="2023 级官方参考答案第 5 张" style="width:149mm"><figcaption class="pcap">第 5 张 / 共 8 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-a6.png" alt="2023 级官方参考答案第 6 张" style="width:126.1mm"><figcaption class="pcap">第 6 张 / 共 8 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-a7.png" alt="2023 级官方参考答案第 7 张" style="width:127.9mm"><figcaption class="pcap">第 7 张 / 共 8 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="physics-2/2023-a8.jpg" alt="2023 级官方参考答案第 8 张" style="width:186mm"><figcaption class="pcap">第 8 张 / 共 8 张</figcaption></figure></div></div>
+<script>
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.pimg img'));
+  if (!imgs.length) return;
+  function loadImg(im) {
+    if (im.getAttribute('src')) return;
+    var s = im.getAttribute('data-src');
+    if (!s) return;
+    im.addEventListener('load', function () { im.removeAttribute('data-src'); });
+    im.src = s;
+  }
+  window.__loadAllImgs = function () { imgs.forEach(loadImg); };
+  window.addEventListener('beforeprint', function () { imgs.forEach(loadImg); });
+  function checkImgs() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    imgs.forEach(function (im) {
+      if (im.getAttribute('src')) return;
+      var r = im.getBoundingClientRect();
+      if (r.top < vh + 800 && r.bottom > -800) loadImg(im);
+    });
+  }
+  window.setTimeout(checkImgs, 120);
+  window.addEventListener('load', function () { window.setTimeout(checkImgs, 0); });
+  window.addEventListener('scroll', checkImgs, { passive: true });
+  window.addEventListener('resize', checkImgs);
+  var cover = document.querySelector('.cover');
+  if (cover) {
+    var tip = document.createElement('p');
+    tip.className = 'zoom-tip';
+    tip.textContent = '提示：点击任一试卷 / 答案图片可放大查看，支持拖动与缩放。';
+    cover.appendChild(tip);
+  }
+  var ov = document.createElement('div');
+  ov.className = 'zoom-ov'; ov.hidden = true;
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', '图片放大查看');
+  ov.innerHTML = '<div class="zoom-bar"><span class="zoom-info"></span><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="in" aria-label="放大">＋</button><button type="button" data-z="close">关闭 ✕</button></div><div class="zoom-scroll"><img alt=""></div>';
+  document.body.appendChild(ov);
+  var imgEl = ov.querySelector('img'), info = ov.querySelector('.zoom-info'), scroller = ov.querySelector('.zoom-scroll');
+  var cur = null, w = 0;
+  function apply() {
+    if (!cur) return;
+    imgEl.style.width = w + 'px';
+    var nw = cur.naturalWidth || w, nh = cur.naturalHeight || 0;
+    info.textContent = Math.round(w / nw * 100) + '% · 原图 ' + nw + (nh ? '×' + nh : '');
+  }
+  function open(src, alt) {
+    cur = src; imgEl.alt = alt || '';
+    var nw = src.naturalWidth || 1200;
+    w = Math.min(2600, Math.max(nw, 1200));
+    imgEl.onload = apply;
+    imgEl.src = src.currentSrc || src.src;
+    apply();
+    ov.hidden = false;
+    document.body.classList.add('zoom-open');
+    scroller.scrollTop = 0;
+    scroller.scrollLeft = Math.max(0, (w - scroller.clientWidth) / 2);
+    ov.querySelector('[data-z="close"]').focus();
+  }
+  function close() {
+    if (ov.hidden) return;
+    ov.hidden = true; imgEl.removeAttribute('src'); cur = null;
+    document.body.classList.remove('zoom-open');
+  }
+  function zoom(f) {
+    if (!cur) return;
+    w = Math.min(4000, Math.max(320, Math.round(w * f)));
+    apply();
+  }
+  imgs.forEach(function (im) {
+    im.setAttribute('tabindex', '0');
+    im.setAttribute('role', 'button');
+    im.setAttribute('aria-label', (im.alt || '试卷图片') + '，点击放大');
+    im.addEventListener('click', function () { if (!im.getAttribute('src')) { loadImg(im); return; } open(im, im.alt); });
+    im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!im.getAttribute('src')) { loadImg(im); return; } open(im, im.alt); } });
+  });
+  ov.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-z]') : null;
+    if (b) {
+      var z = b.getAttribute('data-z');
+      if (z === 'in') zoom(1.25); else if (z === 'out') zoom(0.8); else close();
+      return;
+    }
+    if (e.target === scroller) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (ov.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === '+' || e.key === '=') zoom(1.25);
+    else if (e.key === '-') zoom(0.8);
+  });
+})();
+</script>
+</body></html>

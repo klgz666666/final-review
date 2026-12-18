@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>期末复习站 · 西南石油大学</title>
+  <meta name="description" content="西南石油大学期末复习站：考点热度、题型方法、AI 预测自测与历年真题册。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d4b3a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23f7f5ef' font-family='serif'%3E%E5%A4%8D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#app">跳到正文</a>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href="#/" aria-label="期末复习站 首页">
+        <span class="brand-name">期末复习站</span>
+        <span class="brand-sub">西南石油大学</span>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="科目导航"></nav>
+      <button type="button" class="nav-all" id="navAll" aria-expanded="false" aria-controls="navPop" aria-haspopup="true">全部科目</button>
+      <div class="nav-pop" id="navPop" hidden></div>
+      <div class="search" id="search">
+        <svg class="search-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 18 18"/></svg>
+        <input id="q" type="text" placeholder="搜索科目、知识点、题型、预测题" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+        <kbd>/</kbd>
+        <div class="search-pop" id="searchPop" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1"></main>
+  <div class="sr-only" id="srLive" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>期末复习站 · 西南石油大学 · 课程作业作品 · 2026 年 12 月 · <button type="button" class="foot-fb" data-fb-open data-fb-tab="bug">问题反馈 / 共享真题</button></p>
+      <p>仅供本校同学期末复习交流使用，非商业用途。内容由公开教材常见题型与同学提供的复习资料整理，如涉版权问题请联系删除。</p>
+    </div>
+  </footer>
+
+  <!-- 反馈与共享真题：接入腾讯问卷（问题反馈 / 共享真题两份），填完站长在腾讯问卷后台直接收到 -->
+  <button type="button" class="fb-fab" data-fb-open data-fb-tab="bug" aria-haspopup="dialog" aria-controls="fb" aria-label="问题反馈与共享真题">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.5h13v8.5H9.3L5.7 16v-3H3.5z"/></svg>
+    <span>反馈 / 共享</span>
+  </button>
+
+  <div class="fbm fbm-svy" id="fb" hidden role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <div class="fb-mask" data-fb-close></div>
+    <div class="fb-box" tabindex="-1">
+      <div class="fb-head">
+        <div>
+          <p class="fb-kicker">期末复习站 · 反馈箱</p>
+          <h2 id="fbTitle">问题反馈与共享真题</h2>
+        </div>
+        <button type="button" class="fb-x" data-fb-close aria-label="关闭">✕</button>
+      </div>
+      <p class="fb-lead">问题反馈和真题共享现在通过腾讯问卷收集：填完直接提交，站长在腾讯问卷后台就能收到，不用再另外发邮件或加好友。</p>
+
+      <div class="fb-tabs" role="tablist" aria-label="反馈类型">
+        <button type="button" role="tab" class="fb-tab on" id="fbTabBug" data-fb-tab-btn="bug" aria-selected="true" aria-controls="fbPaneBug">问题反馈</button>
+        <button type="button" role="tab" class="fb-tab" id="fbTabShare" data-fb-tab-btn="share" aria-selected="false" aria-controls="fbPaneShare" tabindex="-1">共享真题</button>
+      </div>
+
+      <div class="fb-pane" id="fbPaneBug" data-fb-pane="bug" role="tabpanel" aria-labelledby="fbTabBug">
+        <p class="fb-ctx" id="fbCtx" hidden></p>
+        <p class="fb-tip">反馈真题或答案问题时，请在描述里写明<b>科目 + 年份 / 套数 + 题号</b>，站长才好定位修改。<a class="fb-tip-open" href="https://wj.qq.com/s2/29123341/wliz/" target="_blank" rel="noopener">打不开？新窗口打开 ↗</a></p>
+        <div class="fb-svy">
+          <div class="fb-load" id="fbLoadBug"><span class="fb-spin" aria-hidden="true"></span><span>正在加载腾讯问卷…… 若一直空白，<a href="https://wj.qq.com/s2/29123341/wliz/" target="_blank" rel="noopener">在新窗口打开</a></span></div>
+          <iframe class="fb-frame" id="fbFrameBug" title="问题反馈问卷（腾讯问卷）" data-src="https://wj.qq.com/s2/29123341/wliz/"></iframe>
+        </div>
+        <div class="fb-go">
+          <p id="fbGoBug">约 1–2 分钟，全程匿名，手机上填写更顺手。</p>
+          <a class="fb-btn fb-go-btn" href="https://wj.qq.com/s2/29123341/wliz/" target="_blank" rel="noopener">打开「问题反馈」问卷 ↗</a>
+        </div>
+      </div>
+
+      <div class="fb-pane" id="fbPaneShare" data-fb-pane="share" role="tabpanel" aria-labelledby="fbTabShare" hidden>
+        <p class="fb-tip">共享真题请在问卷里写清<b>课程名称、年级 / 年份</b>并上传试卷照片或 PDF（可传多张）；有官方答案的请一并上传。<a class="fb-tip-open" href="https://wj.qq.com/s2/29123379/q4gu/" target="_blank" rel="noopener">打不开？新窗口打开 ↗</a></p>
+        <div class="fb-svy">
+          <div class="fb-load" id="fbLoadShare"><span class="fb-spin" aria-hidden="true"></span><span>正在加载腾讯问卷…… 若一直空白，<a href="https://wj.qq.com/s2/29123379/q4gu/" target="_blank" rel="noopener">在新窗口打开</a></span></div>
+          <iframe class="fb-frame" id="fbFrameShare" title="共享真题问卷（腾讯问卷）" data-src="https://wj.qq.com/s2/29123379/q4gu/"></iframe>
+        </div>
+        <div class="fb-go">
+          <p id="fbGoShare">约 2 分钟，可直接上传或拍照上传试卷。</p>
+          <a class="fb-btn fb-go-btn" href="https://wj.qq.com/s2/29123379/q4gu/" target="_blank" rel="noopener">打开「共享真题」问卷 ↗</a>
+        </div>
+      </div>
+
+      <p class="fb-note">问卷由腾讯问卷（wj.qq.com）托管，提交的内容只进入站长的腾讯问卷后台，本站页面本身不保存也不上传任何填写内容。问卷打不开时：<a href="https://wj.qq.com/s2/29123341/wliz/" target="_blank" rel="noopener">新窗口打开问题反馈</a> / <a href="https://wj.qq.com/s2/29123379/q4gu/" target="_blank" rel="noopener">新窗口打开共享真题</a>，或联系站长 QQ <span id="fbQQ"></span> · <span id="fbEmail"></span>。</p>
+    </div>
+  </div>
+
+  <!-- 真题册查看器：站内翻开整理好的真题册（网页版），不依赖 PDF 阅读器 -->
+  <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="真题册">
+    <div class="reader-bar">
+      <div class="reader-t">
+        <span class="reader-k">真题册</span>
+        <b id="readerTitle"></b>
+      </div>
+      <div class="reader-acts">
+        <a class="reader-btn" id="readerPdf" target="_blank" rel="noopener" hidden>下载 PDF</a>
+        <a class="reader-btn" id="readerNew" target="_blank" rel="noopener">新窗口打开</a>
+        <button type="button" class="reader-btn reader-print" id="readerPrint">打印 / 存为 PDF</button>
+        <button type="button" class="reader-btn reader-close" id="readerClose" aria-label="关闭真题册">关闭 ✕</button>
+      </div>
+    </div>
+    <div class="reader-frame"><iframe id="readerFrame" title="真题册正文"></iframe></div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/papers.js"></script>
+  <script src="assets/predict.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

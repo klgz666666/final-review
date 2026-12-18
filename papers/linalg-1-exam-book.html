@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>线性代数 I历年真题</title><style>
+@page { size: A4; margin: 12mm 12mm 12mm 12mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt; line-height: 1.7; color: #111; background: #fff; }
+h1, h2, h3, p, figure { margin: 0; }
+.cover { padding: 8mm 0 6mm; border-bottom: 2.2pt solid #111; margin-bottom: 8mm; }
+.cover .kind { font-size: 9pt; letter-spacing: .16em; color: #555; }
+.cover h1 { font-size: 24pt; letter-spacing: .06em; margin: 2mm 0 1.5mm; }
+.cover .sub { font-size: 10.5pt; color: #333; }
+.cover .tip { margin-top: 4mm; font-size: 9pt; color: #555; line-height: 1.8; }
+.cover .tip b { color: #111; }
+.sec { page-break-before: always; }
+.shead { border-bottom: 1pt solid #111; padding-bottom: 2mm; margin-bottom: 3mm; }
+.shead h2 { font-size: 14pt; letter-spacing: .04em; }
+.shead .meta { margin-top: 1mm; font-size: 8.8pt; color: #444; }
+.shead .meta b { color: #111; font-size: 10pt; }
+.pimg { margin: 0 0 4mm; text-align: center; page-break-inside: avoid; page-break-before: always; }
+.pimg.first { page-break-before: avoid; }
+.pimg img { display: block; width: auto; max-width: 100%; max-height: 236mm; height: auto; margin: 0 auto; border: .4pt solid #d9d9d9; background: #fff; }
+.pcap { margin-top: 1mm; font-size: 8pt; color: #777; letter-spacing: .04em; }
+.ansheet { page-break-before: always; }
+.ansheet > .ahead { border-bottom: 2pt solid #111; padding-bottom: 2.5mm; margin-bottom: 3mm; }
+.ansheet > .ahead h2 { font-size: 18pt; letter-spacing: .08em; }
+.ansheet > .ahead .note { margin-top: 1.5mm; font-size: 9pt; color: #555; line-height: 1.75; }
+.ablock { page-break-before: always; }
+.ablock.first { page-break-before: avoid; }
+.ablock h3 { font-size: 13pt; letter-spacing: .03em; padding-left: 2.5mm; border-left: 3pt solid #111; margin-bottom: 1mm; }
+.ablock .ameta { font-size: 8.8pt; color: #555; margin-bottom: 3mm; padding-left: 3mm; }
+.ablock .pimg img { max-height: 244mm; }
+.ablock.first .pimg.first img { max-height: 204mm; }
+@media screen {
+  body { max-width: 980px; margin: 0 auto; padding: 26px 20px 48px; }
+  .cover { padding-top: 4px; }
+  .sec { margin-top: 34px; padding-top: 26px; border-top: 1px solid #e5e5e5; }
+  .sec.first { border-top: 0; padding-top: 0; }
+  .pimg { margin-bottom: 18px; }
+  .pimg img { box-shadow: 0 1px 8px rgba(0,0,0,.10); }
+  .pcap { font-size: 12px; color: #888; }
+  .ansheet { margin-top: 40px; padding-top: 28px; border-top: 2px solid #111; }
+  .ablock { margin-top: 30px; }
+  .ablock.first { margin-top: 8px; }
+}
+
+/* 手机端留白收紧 + 点击图片放大查看 */
+@media screen and (max-width: 720px) {
+  body { padding: 14px 12px 40px; }
+  .cover h1 { font-size: 20pt; }
+}
+.zoom-tip { margin-top: 2.5mm; font-size: 8.8pt; color: #555; }
+.pimg img { cursor: zoom-in; }
+.pimg img[data-src] { aspect-ratio: 3 / 4; height: auto; background: #f3f2ee; }
+.zoom-ov { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; background: rgba(15, 15, 15, .94); }
+.zoom-ov[hidden] { display: none; }
+.zoom-bar { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 12px; background: rgba(0, 0, 0, .55); color: #eee; font: 12px/1.4 "Microsoft YaHei", "PingFang SC", sans-serif; }
+.zoom-info { margin-right: auto; overflow: hidden; color: #bbb; font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; }
+.zoom-bar button { min-width: 40px; height: 36px; padding: 0 11px; font-size: 13px; color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); border-radius: 4px; cursor: pointer; }
+.zoom-bar button:hover { background: rgba(255, 255, 255, .24); }
+.zoom-scroll { flex: 1; overflow: auto; padding: 10px; text-align: center; -webkit-overflow-scrolling: touch; }
+.zoom-scroll img { display: block; width: auto; max-width: none !important; max-height: none !important; height: auto; margin: 0 auto; background: #fff; box-shadow: 0 4px 24px rgba(0, 0, 0, .5); cursor: default; }
+body.zoom-open { overflow: hidden; }
+@media print { .zoom-ov, .zoom-tip { display: none !important; } }
+</style></head><body>
+<div class="cover">
+  <p class="kind">西南石油大学 · 期末复习站 · 原卷照片版</p>
+  <h1>线性代数 I历年真题</h1>
+  <p class="sub">2023–2016 级 共 8 套 · 每套 100 分 · 125 道题 · 原卷 + 官方参考答案原图</p>
+  <p class="tip">
+    <b>本册说明</b><br>
+    · 真题直接用理学院公众号「历年试题公开」发布的原卷照片，答案用「历年试题参考答案」原图，均未重打文字；题目与答案的照片原件存于 <code>papers/linalg-1/</code>。<br>
+    · 清晰度：2020–2023、2018、2019 级为整页扫描/排版图；2017 级为文字排版图；2016 级为公众号分段截图（原图分辨率偏低，放大后略糊）。<br>
+    · 答案口径：2018、2019、2020、2022、2023 级为「参考答案及评分标准」；2016、2017、2021 级仅「参考答案」，无逐题评分细则。<br>
+    · 每套卷首标注了卷面结构（选择/填空/解答的分值与题数），与数据页的考点分值统计一一对应。仅供本校同学期末复习交流使用，非商业用途；如涉版权问题请联系删除。
+  </p>
+</div>
+<section class="sec first"><div class="shead"><h2>2023 级《线性代数（I）》期末试题（第一套 · A 卷）</h2><p class="meta"><b>第一套 · 卷面 100 分</b>　2023 年秋（前） · 卷面 100 分 ＝ 选择 6×4 + 填空 4×4 + 解答 5 题 60 分（10 / 12 / 12 / 14 / 12）· 共 15 题 · 原卷 3 图</p></div><figure class="pimg first"><img decoding="async" data-src="linalg-1/2023-e1.png" alt="2023 级线性代数 I 试卷第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2023-e2.png" alt="2023 级线性代数 I 试卷第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2023-e3.png" alt="2023 级线性代数 I 试卷第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2022 级《线性代数（I）》期末试题（第一套 · A 卷）</h2><p class="meta"><b>第一套 · 卷面 100 分</b>　2023 年秋 · 卷面 100 分 ＝ 选择 5×4 + 填空 5×4 + 解答 6 题 60 分（6 / 8 / 8 / 10 / 14 / 14）· 共 16 题 · 原卷 3 页</p></div><figure class="pimg first"><img decoding="async" data-src="linalg-1/2022-e1.png" alt="2022 级线性代数 I 试卷第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2022-e2.png" alt="2022 级线性代数 I 试卷第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2022-e3.png" alt="2022 级线性代数 I 试卷第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2021 级《线性代数（I）》期末试题（第一套 · A 卷）</h2><p class="meta"><b>第一套 · 卷面 100 分</b>　2022 年秋（前） · 卷面 100 分 ＝ 选择 8×4 + 填空 3×4 + 解答 5 题 56 分（10 / 10 / 10 / 14 / 12）· 共 16 题 · 原卷 3 页</p></div><figure class="pimg first"><img decoding="async" data-src="linalg-1/2021-e1.png" alt="2021 级线性代数 I 试卷第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2021-e2.png" alt="2021 级线性代数 I 试卷第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2021-e3.png" alt="2021 级线性代数 I 试卷第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2020 级《线性代数（I）》期末试题（第一套 · A 卷）</h2><p class="meta"><b>第一套 · 卷面 100 分</b>　2021 年秋（后） · 卷面 100 分 ＝ 选择 5×4 + 填空 5×4 + 解答 5 题 60 分（12 / 12 / 14 / 14 / 8）· 共 15 题 · 原卷 3 页</p></div><figure class="pimg first"><img decoding="async" data-src="linalg-1/2020-e1.png" alt="2020 级线性代数 I 试卷第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2020-e2.png" alt="2020 级线性代数 I 试卷第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2020-e3.png" alt="2020 级线性代数 I 试卷第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2019 级《线性代数（I）》期末试题（第一套 · A 卷）</h2><p class="meta"><b>第一套 · 卷面 100 分</b>　2020 年秋 · 卷面 100 分 ＝ 选择 6×3 + 填空 5×4 + 解答 5 题 62 分（10 / 12 / 12 / 14 / 14）· 共 16 题 · 原卷 2 页</p></div><figure class="pimg first"><img decoding="async" data-src="linalg-1/2019-e1.png" alt="2019 级线性代数 I 试卷第 1 张"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2019-e2.png" alt="2019 级线性代数 I 试卷第 2 张"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2018 级《线性代数（I）》期末试题（第一套 · A 卷）</h2><p class="meta"><b>第一套 · 卷面 100 分</b>　卷面 100 分 ＝ 填空 4×4 + 选择 8×3 + 解答 5 题 60 分（12 / 10 / 12 / 12 / 14）· 共 17 题 · 原卷 4 页</p></div><figure class="pimg first"><img decoding="async" data-src="linalg-1/2018-e1.png" alt="2018 级线性代数 I 试卷第 1 张"><figcaption class="pcap">第 1 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2018-e2.png" alt="2018 级线性代数 I 试卷第 2 张"><figcaption class="pcap">第 2 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2018-e3.png" alt="2018 级线性代数 I 试卷第 3 张"><figcaption class="pcap">第 3 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2018-e4.png" alt="2018 级线性代数 I 试卷第 4 张"><figcaption class="pcap">第 4 张 / 共 4 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2017 级《线性代数（I）》期末考试题</h2><p class="meta"><b>第一套 · 卷面 100 分</b>　卷面 100 分 ＝ 填空 5×4 + 选择 5×4 + 解答 5 题 60 分（10 / 10 / 12 / 14 / 14）· 共 15 题 · 原卷 2 页（文字排版图）</p></div><figure class="pimg first"><img decoding="async" data-src="linalg-1/2017-e1.jpg" alt="2017 级线性代数 I 试卷第 1 张"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2017-e2.jpg" alt="2017 级线性代数 I 试卷第 2 张"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></section><section class="sec"><div class="shead"><h2>2016 级《线性代数（I）》考试试卷</h2><p class="meta"><b>第一套 · 卷面 100 分</b>　卷面 100 分 ＝ 选择 5×4 + 填空 5×4 + 解答 5 题 60 分（9 / 12 / 12 / 12 / 15）· 共 15 题 · 原卷为公众号分段截图 3 张（分辨率偏低）</p></div><figure class="pimg first"><img decoding="async" data-src="linalg-1/2016-e1.png" alt="2016 级线性代数 I 试卷第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2016-e2.jpg" alt="2016 级线性代数 I 试卷第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2016-e3.jpg" alt="2016 级线性代数 I 试卷第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></section>
+<section class="ansheet">
+  <div class="ahead"><h2>参考答案（官方）</h2><p class="note">以下为理学院公众号「历年试题参考答案」原图，按年份与上面的试卷一一对应；多解/步骤分以原图为准。图片不清晰处可对照原卷题号辨认。</p></div>
+  <div class="ablock first"><h3>2023 级 · 官方参考答案及评分标准（2023 秋（前）A 卷）</h3><p class="ameta">官方原图 3 页 · 含评分标准</p><figure class="pimg first"><img decoding="async" data-src="linalg-1/2023-a1.png" alt="2023 级官方参考答案第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2023-a2.png" alt="2023 级官方参考答案第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2023-a3.png" alt="2023 级官方参考答案第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></div><div class="ablock"><h3>2022 级 · 官方参考答案及评分标准（2023 秋（前）A 卷）</h3><p class="ameta">官方原图 4 页 · 含评分标准</p><figure class="pimg first"><img decoding="async" data-src="linalg-1/2022-a1.png" alt="2022 级官方参考答案第 1 张"><figcaption class="pcap">第 1 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2022-a2.png" alt="2022 级官方参考答案第 2 张"><figcaption class="pcap">第 2 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2022-a3.png" alt="2022 级官方参考答案第 3 张"><figcaption class="pcap">第 3 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2022-a4.png" alt="2022 级官方参考答案第 4 张"><figcaption class="pcap">第 4 张 / 共 4 张</figcaption></figure></div><div class="ablock"><h3>2021 级 · 官方参考答案（第一套 A）</h3><p class="ameta">官方原图 3 页 · 参考答案（无逐题评分细则）</p><figure class="pimg first"><img decoding="async" data-src="linalg-1/2021-a1.png" alt="2021 级官方参考答案第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2021-a2.png" alt="2021 级官方参考答案第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2021-a3.png" alt="2021 级官方参考答案第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></div><div class="ablock"><h3>2020 级 · 官方参考答案及评分标准（2021 秋（后）A 卷）</h3><p class="ameta">官方原图 3 页 · 含评分标准</p><figure class="pimg first"><img decoding="async" data-src="linalg-1/2020-a1.png" alt="2020 级官方参考答案第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2020-a2.png" alt="2020 级官方参考答案第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2020-a3.png" alt="2020 级官方参考答案第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></div><div class="ablock"><h3>2019 级 · 官方参考答案及评分标准（A 卷）</h3><p class="ameta">官方原图 4 页 · 含评分标准</p><figure class="pimg first"><img decoding="async" data-src="linalg-1/2019-a1.png" alt="2019 级官方参考答案第 1 张"><figcaption class="pcap">第 1 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2019-a2.png" alt="2019 级官方参考答案第 2 张"><figcaption class="pcap">第 2 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2019-a3.png" alt="2019 级官方参考答案第 3 张"><figcaption class="pcap">第 3 张 / 共 4 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2019-a4.png" alt="2019 级官方参考答案第 4 张"><figcaption class="pcap">第 4 张 / 共 4 张</figcaption></figure></div><div class="ablock"><h3>2018 级 · 官方参考答案及评分标准（第一套 A；末页附 B 卷选择、填空答案）</h3><p class="ameta">官方原图 3 页 · 含评分标准</p><figure class="pimg first"><img decoding="async" data-src="linalg-1/2018-a1.png" alt="2018 级官方参考答案第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2018-a2.png" alt="2018 级官方参考答案第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2018-a3.png" alt="2018 级官方参考答案第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></div><div class="ablock"><h3>2017 级 · 官方参考答案</h3><p class="ameta">官方原图 2 页 · 参考答案（无逐题评分细则）</p><figure class="pimg first"><img decoding="async" data-src="linalg-1/2017-a1.jpg" alt="2017 级官方参考答案第 1 张"><figcaption class="pcap">第 1 张 / 共 2 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2017-a2.jpg" alt="2017 级官方参考答案第 2 张"><figcaption class="pcap">第 2 张 / 共 2 张</figcaption></figure></div><div class="ablock"><h3>2016 级 · 官方参考答案</h3><p class="ameta">官方原图 3 页 · 参考答案（无逐题评分细则）</p><figure class="pimg first"><img decoding="async" data-src="linalg-1/2016-a1.png" alt="2016 级官方参考答案第 1 张"><figcaption class="pcap">第 1 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2016-a2.jpg" alt="2016 级官方参考答案第 2 张"><figcaption class="pcap">第 2 张 / 共 3 张</figcaption></figure><figure class="pimg"><img decoding="async" data-src="linalg-1/2016-a3.png" alt="2016 级官方参考答案第 3 张"><figcaption class="pcap">第 3 张 / 共 3 张</figcaption></figure></div>
+</section>
+
+<script>
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.pimg img'));
+  if (!imgs.length) return;
+  function loadImg(im) {
+    if (im.getAttribute('src')) return;
+    var s = im.getAttribute('data-src');
+    if (!s) return;
+    im.addEventListener('load', function () { im.removeAttribute('data-src'); });
+    im.src = s;
+  }
+  window.__loadAllImgs = function () { imgs.forEach(loadImg); };
+  window.addEventListener('beforeprint', function () { imgs.forEach(loadImg); });
+  function checkImgs() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    imgs.forEach(function (im) {
+      if (im.getAttribute('src')) return;
+      var r = im.getBoundingClientRect();
+      if (r.top < vh + 800 && r.bottom > -800) loadImg(im);
+    });
+  }
+  window.setTimeout(checkImgs, 120);
+  window.addEventListener('load', function () { window.setTimeout(checkImgs, 0); });
+  window.addEventListener('scroll', checkImgs, { passive: true });
+  window.addEventListener('resize', checkImgs);
+  var cover = document.querySelector('.cover');
+  if (cover) {
+    var tip = document.createElement('p');
+    tip.className = 'zoom-tip';
+    tip.textContent = '提示：点击任一试卷 / 答案图片可放大查看，支持拖动与缩放。';
+    cover.appendChild(tip);
+  }
+  var ov = document.createElement('div');
+  ov.className = 'zoom-ov'; ov.hidden = true;
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', '图片放大查看');
+  ov.innerHTML = '<div class="zoom-bar"><span class="zoom-info"></span><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="in" aria-label="放大">＋</button><button type="button" data-z="close">关闭 ✕</button></div><div class="zoom-scroll"><img alt=""></div>';
+  document.body.appendChild(ov);
+  var imgEl = ov.querySelector('img'), info = ov.querySelector('.zoom-info'), scroller = ov.querySelector('.zoom-scroll');
+  var cur = null, w = 0;
+  function apply() {
+    if (!cur) return;
+    imgEl.style.width = w + 'px';
+    var nw = cur.naturalWidth || w, nh = cur.naturalHeight || 0;
+    info.textContent = Math.round(w / nw * 100) + '% · 原图 ' + nw + (nh ? '×' + nh : '');
+  }
+  function open(src, alt) {
+    cur = src; imgEl.alt = alt || '';
+    var nw = src.naturalWidth || 1200;
+    w = Math.min(2600, Math.max(nw, 1200));
+    imgEl.onload = apply;
+    imgEl.src = src.currentSrc || src.src;
+    apply();
+    ov.hidden = false;
+    document.body.classList.add('zoom-open');
+    scroller.scrollTop = 0;
+    scroller.scrollLeft = Math.max(0, (w - scroller.clientWidth) / 2);
+    ov.querySelector('[data-z="close"]').focus();
+  }
+  function close() {
+    if (ov.hidden) return;
+    ov.hidden = true; imgEl.removeAttribute('src'); cur = null;
+    document.body.classList.remove('zoom-open');
+  }
+  function zoom(f) {
+    if (!cur) return;
+    w = Math.min(4000, Math.max(320, Math.round(w * f)));
+    apply();
+  }
+  imgs.forEach(function (im) {
+    im.setAttribute('tabindex', '0');
+    im.setAttribute('role', 'button');
+    im.setAttribute('aria-label', (im.alt || '试卷图片') + '，点击放大');
+    im.addEventListener('click', function () { if (!im.getAttribute('src')) { loadImg(im); return; } open(im, im.alt); });
+    im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!im.getAttribute('src')) { loadImg(im); return; } open(im, im.alt); } });
+  });
+  ov.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-z]') : null;
+    if (b) {
+      var z = b.getAttribute('data-z');
+      if (z === 'in') zoom(1.25); else if (z === 'out') zoom(0.8); else close();
+      return;
+    }
+    if (e.target === scroller) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (ov.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === '+' || e.key === '=') zoom(1.25);
+    else if (e.key === '-') zoom(0.8);
+  });
+})();
+</script>
+</body></html>
