@@ -1,173 +1,328 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>数值分析历年真题</title><style>
-@page { size: A4; margin: 12mm 12mm 12mm 12mm; }
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>数值分析 历年真题（文字版）</title><style>
+@page { size: A4; margin: 15mm 14mm 15mm 14mm; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt; line-height: 1.7; color: #111; background: #fff; }
-h1, h2, h3, p, figure { margin: 0; }
-.cover { padding: 8mm 0 6mm; border-bottom: 2.2pt solid #111; margin-bottom: 8mm; }
-.cover .kind { font-size: 9pt; letter-spacing: .16em; color: #555; }
-.cover h1 { font-size: 24pt; letter-spacing: .06em; margin: 2mm 0 1.5mm; }
+body { font-family: "SimSun", "Songti SC", "STSong", serif; font-size: 10.5pt; line-height: 1.72; color: #111; }
+h1, h2, h3, p { margin: 0; }
+.cover { padding: 6mm 0 4mm; border-bottom: 2.2pt solid #111; margin-bottom: 6mm; }
+.cover .kind { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 9pt; letter-spacing: .16em; color: #555; }
+.cover h1 { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 22pt; letter-spacing: .06em; margin: 2mm 0 1.5mm; }
 .cover .sub { font-size: 10.5pt; color: #333; }
-.cover .tip { margin-top: 4mm; font-size: 9pt; color: #555; line-height: 1.8; }
-.cover .tip b { color: #111; }
-.sec { page-break-before: always; }
-.shead { border-bottom: 1pt solid #111; padding-bottom: 2mm; margin-bottom: 3mm; }
-.shead h2 { font-size: 14pt; letter-spacing: .04em; }
-.shead .meta { margin-top: 1mm; font-size: 8.8pt; color: #444; }
-.shead .meta b { color: #111; font-size: 10pt; }
-.pimg { margin: 0 0 4mm; text-align: center; page-break-inside: avoid; page-break-before: always; }
-.pimg.first { page-break-before: avoid; }
-.pimg img { display: block; width: auto; max-width: 100%; max-height: 246mm; height: auto; margin: 0 auto; border: .4pt solid #d9d9d9; background: #fff; }
-.pcap { margin-top: 1mm; font-size: 8pt; color: #777; letter-spacing: .04em; }
+.cover .tip { margin-top: 3mm; font-size: 9pt; color: #555; line-height: 1.7; }
+.exam { page-break-before: always; }
+.exam.first { page-break-before: avoid; }
+.ehead { border-bottom: 1pt solid #111; padding-bottom: 2mm; margin-bottom: 4mm; }
+.ehead h2 { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 14pt; letter-spacing: .04em; }
+.ehead .emeta { margin-top: 1.2mm; font-size: 8.8pt; color: #444; }
+.ehead .emeta b { color: #111; font-size: 10pt; }
+.egroup h3 { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt; font-weight: 700; margin: 3.5mm 0 1.5mm; }
+.eq { display: flex; gap: 5pt; margin: 1.6mm 0; page-break-inside: avoid; }
+.en { flex: none; min-width: 14pt; }
+.eb { flex: 1; min-width: 0; }
+.eb p { margin: 0; }
+.esubs { margin-top: 1mm; }
+.esubs span { display: block; }
+.eqs { border-left: 1.2pt solid #111; padding-left: 2.5mm; margin: 1.2mm 0 1.2mm 1mm; line-height: 1.68; }
+.eqs div { white-space: nowrap; }
+.tbl { border-collapse: collapse; margin: 1.4mm 0 1.8mm; font-size: 9.5pt; page-break-inside: avoid; }
+.tbl th, .tbl td { border: .6pt solid #333; padding: .7mm 2.2mm; text-align: center; line-height: 1.55; }
+.tbl th { font-weight: 700; background: #f3f3f3; }
+.tbl .lbl { background: #f3f3f3; font-weight: 700; }
 .ansheet { page-break-before: always; }
-.ansheet > .ahead { border-bottom: 2pt solid #111; padding-bottom: 2.5mm; margin-bottom: 3mm; }
-.ansheet > .ahead h2 { font-size: 18pt; letter-spacing: .08em; }
-.ansheet > .ahead .note { margin-top: 1.5mm; font-size: 9pt; color: #555; line-height: 1.75; }
-.ablock { page-break-before: always; }
-.ablock.first { page-break-before: avoid; }
-.ablock h3 { font-size: 13pt; letter-spacing: .03em; padding-left: 2.5mm; border-left: 3pt solid #111; margin-bottom: 1mm; }
-.ablock .ameta { font-size: 8.8pt; color: #555; margin-bottom: 3mm; padding-left: 3mm; }
-.ablock .pimg img { max-height: 244mm; }
-.ablock.first .pimg.first img { max-height: 204mm; }
-.ablock .arow { display: flex; gap: 4pt; margin: 1.6mm 0; }
-.ablock .arow b { flex: none; min-width: 26pt; font-size: 10.5pt; }
-.ablock .arow p { flex: 1; white-space: pre-line; line-height: 1.8; }
-.ablock.textans .arow { page-break-inside: avoid; }
-@media screen {
-  body { max-width: 980px; margin: 0 auto; padding: 26px 20px 48px; }
-  .cover { padding-top: 4px; }
-  .sec { margin-top: 34px; padding-top: 26px; border-top: 1px solid #e5e5e5; }
-  .sec.first { border-top: 0; padding-top: 0; }
-  .pimg { margin-bottom: 18px; }
-  .pimg img { box-shadow: 0 1px 8px rgba(0,0,0,.10); }
-  .pcap { font-size: 12px; color: #888; }
-  .ansheet { margin-top: 40px; padding-top: 28px; border-top: 2px solid #111; }
-  .ablock { margin-top: 30px; }
-  .ablock.first { margin-top: 8px; }
-}
-.gapnote{margin:3mm 0 1mm;padding:2.5mm 3.5mm;border:1pt dashed #999;background:#fafafa;font-size:9pt;color:#333;line-height:1.75;page-break-inside:avoid;}
+.ansheet > h2 { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 16pt; letter-spacing: .06em; border-bottom: 2pt solid #111; padding-bottom: 2mm; margin-bottom: 2mm; }
+.ansheet .note { font-size: 9pt; color: #555; margin-bottom: 4mm; line-height: 1.65; }
+.ablock { margin-bottom: 5mm; }
+.ablock h3 { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5pt; margin: 0 0 1.5mm; padding-left: 2.5mm; border-left: 2.5pt solid #111; page-break-after: avoid; }
+.ablock .arow { display: flex; gap: 4pt; margin: 1.3mm 0; }
+.ablock .arow b { flex: none; min-width: 28pt; }
+.ablock .arow > div { flex: 1; min-width: 0; }
+.ablock .arow p { margin: 0 0 .8mm; white-space: pre-line; }
+.ablock .arow .tbl { width: auto; }
+.corr { color: #7a2e0e; }
+</style></head><body>
 
-/* 手机端留白收紧 + 点击图片放大查看 */
-@media screen and (max-width: 720px) {
-  body { padding: 14px 12px 40px; }
-  .cover h1 { font-size: 20pt; }
-}
-.zoom-tip { margin-top: 2.5mm; font-size: 8.8pt; color: #555; }
-.pimg img { cursor: zoom-in; }
-.pimg img[data-src] { aspect-ratio: 3 / 4; height: auto; background: #f3f2ee; }
-.zoom-ov { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; background: rgba(15, 15, 15, .94); }
-.zoom-ov[hidden] { display: none; }
-.zoom-bar { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 12px; background: rgba(0, 0, 0, .55); color: #eee; font: 12px/1.4 "Microsoft YaHei", "PingFang SC", sans-serif; }
-.zoom-info { margin-right: auto; overflow: hidden; color: #bbb; font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; }
-.zoom-bar button { min-width: 40px; height: 36px; padding: 0 11px; font-size: 13px; color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); border-radius: 4px; cursor: pointer; }
-.zoom-bar button:hover { background: rgba(255, 255, 255, .24); }
-.zoom-scroll { flex: 1; overflow: auto; padding: 10px; text-align: center; -webkit-overflow-scrolling: touch; }
-.zoom-scroll img { display: block; width: auto; max-width: none !important; max-height: none !important; height: auto; margin: 0 auto; background: #fff; box-shadow: 0 4px 24px rgba(0, 0, 0, .5); cursor: default; }
-body.zoom-open { overflow: hidden; }
-@media print { .zoom-ov, .zoom-tip { display: none !important; } }
-</style></head><body><div class="cover">
-  <p class="kind">西南石油大学 · 期末复习站 · 原卷照片版</p>
-  <h1>数值分析历年真题</h1>
-  <p class="sub">2023 / 2022 / 2021 级 共 3 套 · 每套 100 分 · 50 道题 · 原卷 + 参考答案原图</p>
-  <p class="tip">
-    <b>本册说明</b><br>
-    · 25 张翻拍照片按试卷册页序（页脚 -1- 至 -29-）重新归位、旋转校正；原卷与参考答案都用原图，不重打文字。卷头课程编码 S2222202 与理学院研究生课程「数值分析」一致（36 学时、2 学分）；本科数学类专业对应「数值分析（双语）」(5919005040)。<br>
-    · <b>2023 级（推定，缺第 1 页）</b>：题目页 2–6（三~八），答案 4 页（一~八）齐全。填空 10 空×3 + 二~八各 10 = 100 分。一.2、一.4 题干未拍到，答案分别为 5、3、1.5 与 −1/3。<br>
-    · <b>2022 级（完整）</b>：题目 6 页 + 答案 4 页。填空 10 空×3 + 二~八各 10 = 100 分。官方答案一.7 的极限写作“常数 C”。<br>
-    · <b>2021 级（缺第 6 页）</b>：题目 5 页（一~六）+ 答案末页（五题末、六、七）。填空 10 空×3 + 二 12 + 三 10 + 四 12 + 五 12 + 六 12 + 七 12 = 100 分；缺第 6 页（七、改进 Euler 计算题）题干与一~四题答案。<br>
-    · 照片原件存于 <code>papers/numerical/</code>。仅供本校同学期末复习交流使用，非商业用途。
-  </p>
-</div><section class="sec first"><div class="shead"><h2>2023 级《数值分析》期末试题（第一套 · 缺首页，按册序推定）</h2><p class="meta"><b>卷面 100 分</b>　填空 10 空×3 + 二~八各 10 · 共 17 题 · 原卷 5 图（缺第 1 页）· 附参考答案</p></div><figure class="pimg first"><img decoding="async" data-src="numerical/2023-e1.jpg" alt="2023 级数值分析试卷 e1" style="width:183mm"><figcaption class="pcap">第 2 页 · 三（复化 Simpson 10 分）（第 1 张 / 共 5 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2023-e2.jpg" alt="2023 级数值分析试卷 e2" style="width:186mm"><figcaption class="pcap">第 3 页 · 四（y=ae^{bx} 拟合 10 分）（第 2 张 / 共 5 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2023-e3.jpg" alt="2023 级数值分析试卷 e3" style="width:186mm"><figcaption class="pcap">第 4 页 · 五（Jacobi 与 G-S 10 分）（第 3 张 / 共 5 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2023-e4.jpg" alt="2023 级数值分析试卷 e4" style="width:186mm"><figcaption class="pcap">第 5 页 · 六（e^x+x−2=0 求根）、七（四种 Euler 公式）（第 4 张 / 共 5 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2023-e5.jpg" alt="2023 级数值分析试卷 e5" style="width:186mm"><figcaption class="pcap">第 6 页 · 八（改进 Euler 求 y(0.2) 10 分）（第 5 张 / 共 5 张）</figcaption></figure><p class="gapnote">缺第 1 页：一、填空（10 空 30 分）与二（Hermite 10 分）题干未拍到；对应答案见答案页第 1 张。</p></section><section class="sec"><div class="shead"><h2>2022 级《数值分析》期末试题（第一套 · 完整）</h2><p class="meta"><b>卷面 100 分</b>　填空 10 空×3 + 二~八各 10 · 共 17 题 · 原卷 6 图 · 附参考答案</p></div><figure class="pimg first"><img decoding="async" data-src="numerical/2022-e1.jpg" alt="2022 级数值分析试卷 e1" style="width:183mm"><figcaption class="pcap">第 1 页 · 一、填空 1–10（每空 3 分，30 分）（第 1 张 / 共 6 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2022-e2.jpg" alt="2022 级数值分析试卷 e2" style="width:186mm"><figcaption class="pcap">第 2 页 · 二（Lagrange 10 分）、三（二次多项式拟合 10 分）（第 2 张 / 共 6 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2022-e3.jpg" alt="2022 级数值分析试卷 e3" style="width:186mm"><figcaption class="pcap">第 3 页 · 四（求积公式 10 分）、五（差商表与积分 10 分）（第 3 张 / 共 6 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2022-e4.jpg" alt="2022 级数值分析试卷 e4" style="width:186mm"><figcaption class="pcap">第 4 页 · 六（G-S 迭代 10 分）（第 4 张 / 共 6 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2022-e5.jpg" alt="2022 级数值分析试卷 e5" style="width:186mm"><figcaption class="pcap">第 5 页 · 七（Romberg 10 分）（第 5 张 / 共 6 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2022-e6.jpg" alt="2022 级数值分析试卷 e6" style="width:186mm"><figcaption class="pcap">第 6 页 · 八（LU 三角分解求解 10 分）（第 6 张 / 共 6 张）</figcaption></figure></section><section class="sec"><div class="shead"><h2>2021 级《数值分析》期末试题（第一套 · 缺第 6 页）</h2><p class="meta"><b>卷面 100 分</b>　填空 10 空×3 + 二 12 + 三 10 + 四 12 + 五 12 + 六 12 + 七 12 · 共 16 题 · 原卷 5 图（缺第 6 页）· 答案仅存末页</p></div><figure class="pimg first"><img decoding="async" data-src="numerical/2021-e1.jpg" alt="2021 级数值分析试卷 e1" style="width:183mm"><figcaption class="pcap">第 1 页 · 一、填空 1–8（10 空×3，30 分）（第 1 张 / 共 5 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2021-e2.jpg" alt="2021 级数值分析试卷 e2" style="width:186mm"><figcaption class="pcap">第 2 页 · 二（ln 0.55 线性与二次插值 12 分）（第 2 张 / 共 5 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2021-e3.jpg" alt="2021 级数值分析试卷 e3" style="width:186mm"><figcaption class="pcap">第 3 页 · 三（最小二乘 10 分）、四（二分与迭代 12 分）（第 3 张 / 共 5 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2021-e4.jpg" alt="2021 级数值分析试卷 e4" style="width:186mm"><figcaption class="pcap">第 4 页 · 五（Jacobi 与 G-S 12 分）（第 4 张 / 共 5 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2021-e5.jpg" alt="2021 级数值分析试卷 e5" style="width:186mm"><figcaption class="pcap">第 5 页 · 六（数值积分表 12 分）（第 5 张 / 共 5 张）</figcaption></figure><p class="gapnote">缺第 6 页：七（12 分，改进 Euler 求 y′=x²+x−y、y(0)=0、h=0.1 的 y₁、y₂ 并与精确解比较）题干未拍到；解答见答案页（y₁=0.0055、y₂=0.0219275，精确解 y=−e^{−x}+x²−x+1 得 y(0.2)=0.0212692，误差 0.00065825）。</p></section><div class="ansheet"><div class="ahead"><h2>参考答案</h2><p class="note">3 套共 9 页答案原图：2023 级、2022 级完整（一~八题），2021 级只拍到末页（五题末、六、七）。答案原图按拍摄顺序排，内容与题目一一对应。</p></div><div class="ablock first"><h3>2023 级 第一套（缺首页）· 参考答案</h3><p class="ameta">官方原图 4 张 · a1 一、二（填空 1. ¼×10⁻⁴；2. 5、3、1.5；3. |φ′(x)|<1；4. −1/3；5. |R₁(1.5)|≤1/16=0.0625；6. A₀=3/4、A₁=0、A₂=9/4；二 Hermite P₃=2x³−9x²+15x−6）；a2 三（n=3，S₃≈0.4596997）、四（a=2.0004、b=2.0002、平方误差 0.0012）、五（Jacobi 格式）；a3 五续（G-S 格式；x⁽¹⁾=(−7/10,117/80,887/40,−949/40)ᵀ）、六（x*≈0.442854）、七（四种 Euler 公式）；a4 八（y₁=1.09895、y₂≈1.1934、y(0.2)≈1.1941、误差≈0.0007）</p><figure class="pimg first"><img decoding="async" data-src="numerical/2023-a1.jpg" alt="2023 级数值分析答案 a1" style="width:169.5mm"><figcaption class="pcap">答案 第 1 张 · 一、二（第 1 张 / 共 4 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2023-a2.jpg" alt="2023 级数值分析答案 a2" style="width:186mm"><figcaption class="pcap">第 2 张 · 三、四、五（Jacobi）（第 2 张 / 共 4 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2023-a3.jpg" alt="2023 级数值分析答案 a3" style="width:186mm"><figcaption class="pcap">第 3 张 · 五（G-S）、六、七（第 3 张 / 共 4 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2023-a4.jpg" alt="2023 级数值分析答案 a4" style="width:186mm"><figcaption class="pcap">第 4 张 · 八（第 4 张 / 共 4 张）</figcaption></figure></div><div class="ablock"><h3>2022 级 第一套 · 参考答案</h3><p class="ameta">官方原图 4 张 · a1 一（1. 3 位；2. 6 次；3. 3 阶；4. −ln(x+√(x²−1))；5. 2；6. 9；7. 常数 C；8. 2n+1；9. Doolittle 的 L·U；10. (x₀x₂−x₁²)/(x₀−2x₁+x₂)）、二（l₀=−(x−2)(x+1)/2，L₂=x²−3x+1）、三（a₀=2.657、a₁=0、a₂=−0.429）；a2 四（x₁=(1∓√6)/5、x₂=(3±2√6)/15，二次代数精度）、五（四阶差商 40.03123，分段梯形积分 0.3612585）；a3 六（B_G、‖B_G‖∞=3/8<1，x⁽²⁾=(1/2,−3/8,−11/8)ᵀ）、七（Romberg 表，T₂⁴=1.4917、R=1.4936）；a4 八（L、U、y=(−4,7,3,−1)ᵀ、x=(1,2,−2,−1)ᵀ）</p><figure class="pimg first"><img decoding="async" data-src="numerical/2022-a1.jpg" alt="2022 级数值分析答案 a1" style="width:169.5mm"><figcaption class="pcap">答案 第 1 张 · 一、二、三（第 1 张 / 共 4 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2022-a2.jpg" alt="2022 级数值分析答案 a2" style="width:186mm"><figcaption class="pcap">第 2 张 · 四、五（第 2 张 / 共 4 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2022-a3.jpg" alt="2022 级数值分析答案 a3" style="width:186mm"><figcaption class="pcap">第 3 张 · 六、七（第 3 张 / 共 4 张）</figcaption></figure><figure class="pimg"><img decoding="async" data-src="numerical/2022-a4.jpg" alt="2022 级数值分析答案 a4" style="width:186mm"><figcaption class="pcap">第 4 张 · 八（第 4 张 / 共 4 张）</figcaption></figure></div><div class="ablock"><h3>2021 级 第一套 · 参考答案（仅存末页）</h3><p class="ameta">官方原图 1 张 · 五题末（|λI−G|=λ²−0.6λ → ρ(G)=0.6 收敛；x⁽¹⁾=(1.2,0.4)ᵀ、x⁽²⁾=(1.12,0.64)ᵀ）、六（[0,0.72] 复化 Simpson S₃=0.40391968，[0.72,0.84]、[0.84,1] 梯形 0.10590258、0.1533212 → 和 ≈0.66314346）、七（改进 Euler：y_{n+1}=0.905y_n+0.045(x_n²+x_n)+0.05(x_{n+1}²+x_{n+1})，y₁=0.0055、y₂=0.0219275，误差 0.00065825）。一~四题官方答案未拍到。</p><figure class="pimg first"><img decoding="async" data-src="numerical/2021-a1.jpg" alt="2021 级数值分析答案 a1" style="width:169.5mm"><figcaption class="pcap">答案 末页 · 五题末、六、七（第 1 张 / 共 1 张）</figcaption></figure></div></div>
-<script>
-(function () {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('.pimg img'));
-  if (!imgs.length) return;
-  function loadImg(im) {
-    if (im.getAttribute('src')) return;
-    var s = im.getAttribute('data-src');
-    if (!s) return;
-    im.addEventListener('load', function () { im.removeAttribute('data-src'); });
-    im.src = s;
-  }
-  window.__loadAllImgs = function () { imgs.forEach(loadImg); };
-  window.addEventListener('beforeprint', function () { imgs.forEach(loadImg); });
-  function checkImgs() {
-    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-    imgs.forEach(function (im) {
-      if (im.getAttribute('src')) return;
-      var r = im.getBoundingClientRect();
-      if (r.top < vh + 800 && r.bottom > -800) loadImg(im);
-    });
-  }
-  window.setTimeout(checkImgs, 120);
-  window.addEventListener('load', function () { window.setTimeout(checkImgs, 0); });
-  window.addEventListener('scroll', checkImgs, { passive: true });
-  window.addEventListener('resize', checkImgs);
-  var cover = document.querySelector('.cover');
-  if (cover) {
-    var tip = document.createElement('p');
-    tip.className = 'zoom-tip';
-    tip.textContent = '提示：点击任一试卷 / 答案图片可放大查看，支持拖动与缩放。';
-    cover.appendChild(tip);
-  }
-  var ov = document.createElement('div');
-  ov.className = 'zoom-ov'; ov.hidden = true;
-  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', '图片放大查看');
-  ov.innerHTML = '<div class="zoom-bar"><span class="zoom-info"></span><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="in" aria-label="放大">＋</button><button type="button" data-z="close">关闭 ✕</button></div><div class="zoom-scroll"><img alt=""></div>';
-  document.body.appendChild(ov);
-  var imgEl = ov.querySelector('img'), info = ov.querySelector('.zoom-info'), scroller = ov.querySelector('.zoom-scroll');
-  var cur = null, w = 0;
-  function apply() {
-    if (!cur) return;
-    imgEl.style.width = w + 'px';
-    var nw = cur.naturalWidth || w, nh = cur.naturalHeight || 0;
-    info.textContent = Math.round(w / nw * 100) + '% · 原图 ' + nw + (nh ? '×' + nh : '');
-  }
-  function open(src, alt) {
-    cur = src; imgEl.alt = alt || '';
-    var nw = src.naturalWidth || 1200;
-    w = Math.min(2600, Math.max(nw, 1200));
-    imgEl.onload = apply;
-    imgEl.src = src.currentSrc || src.src;
-    apply();
-    ov.hidden = false;
-    document.body.classList.add('zoom-open');
-    scroller.scrollTop = 0;
-    scroller.scrollLeft = Math.max(0, (w - scroller.clientWidth) / 2);
-    ov.querySelector('[data-z="close"]').focus();
-  }
-  function close() {
-    if (ov.hidden) return;
-    ov.hidden = true; imgEl.removeAttribute('src'); cur = null;
-    document.body.classList.remove('zoom-open');
-  }
-  function zoom(f) {
-    if (!cur) return;
-    w = Math.min(4000, Math.max(320, Math.round(w * f)));
-    apply();
-  }
-  imgs.forEach(function (im) {
-    im.setAttribute('tabindex', '0');
-    im.setAttribute('role', 'button');
-    im.setAttribute('aria-label', (im.alt || '试卷图片') + '，点击放大');
-    im.addEventListener('click', function () { if (!im.getAttribute('src')) { loadImg(im); return; } open(im, im.alt); });
-    im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!im.getAttribute('src')) { loadImg(im); return; } open(im, im.alt); } });
-  });
-  ov.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-z]') : null;
-    if (b) {
-      var z = b.getAttribute('data-z');
-      if (z === 'in') zoom(1.25); else if (z === 'out') zoom(0.8); else close();
-      return;
-    }
-    if (e.target === scroller) close();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (ov.hidden) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(); }
-    else if (e.key === '+' || e.key === '=') zoom(1.25);
-    else if (e.key === '-') zoom(0.8);
-  });
-})();
-</script>
+<div class="cover">
+<p class="kind">西南石油大学 · 期末复习站</p>
+<h1>数值分析 历年真题（文字版）</h1>
+<p class="sub">2024 / 2022 / 2021 级各第一套 · 每套 100 分 · 共 3 套 50 题</p>
+<p class="tip">来源：西南石油大学《数值分析》考试试卷 2024、2022、2021 级第一套，课程编码 S2222202，考试时长 100 分钟，考试方式为闭卷笔试（允许携带计算器），每套 6 页。卷头“适用专业年级”分别写作 2024 年、2022 年、2021 年。<br>
+文字版：原册 25 张翻拍照片已改为逐题文字录入，不再使用照片；原先缺失的 2024 级第 1 页（填空 1–6、二题）与 2021 级第 6 页（七题）已补入，三套卷题目完整。<br>
+答案：2024 级、2022 级为原卷参考答案摘录；2021 级原册只拍到答案第 29 页（五题后半、六、七），一至四题及五题前半为参考解答（按题意演算，非官方评分标准）。原答案页个别数字笔误以“（校）”标注校正。<br>
+仅供本校同学期末复习交流使用，非商业用途。</p>
+</div>
+
+<!-- ===================== 2024 级 ===================== -->
+<div class="exam first">
+<div class="ehead"><h2>西南石油大学《数值分析》期末考试试卷</h2><p class="emeta"><b>2024 级 第一套（100 分）</b>　课程编码 S2222202 · 闭卷 100 分钟（允许携带计算器）· 适用专业年级：2024 年 · 6 页</p></div>
+
+<div class="egroup"><h3>一、填空题（每空 3 分，共 30 分）</h3>
+<div class="eq"><span class="en">1</span><div class="eb"><p>已知 x* = 2.8452 是经四舍五入得到的近似值，则其相对误差 |e<sub>r</sub>*| ≤ ____。</p></div></div>
+<div class="eq"><span class="en">2</span><div class="eb"><p>设 A = [3, 2; −2, 1]，X = [2; −3]，则 ‖A‖<sub>∞</sub> = ____，‖X‖<sub>∞</sub> = ____，‖AX‖<sub>∞</sub> ≤ ____。</p></div></div>
+<div class="eq"><span class="en">3</span><div class="eb"><p>非线性方程 f(x) = 0 的迭代函数 x = φ(x) 在有解区间内满足 ____，则使用该迭代函数的迭代解法一定是局部收敛的。</p></div></div>
+<div class="eq"><span class="en">4</span><div class="eb"><p>设 f(0) = 1，f(1) = 3，f(2) = 4，f(3) = 2，则 f[0, 1, 2, 3] = ____。</p></div></div>
+<div class="eq"><span class="en">5</span><div class="eb"><p>设 f(x) = sin x，以 x<sub>i</sub> = i（i = 0, 1, 2）为节点的二次插值多项式近似 sin 1.5 的值，其误差为 ____。</p></div></div>
+<div class="eq"><span class="en">6</span><div class="eb"><p>求积公式 ∫<sub>−1</sub><sup>2</sup> f(x) dx ≈ A<sub>0</sub>f(−1) + A<sub>1</sub>f(0) + A<sub>2</sub>f(1) 是插值型求积公式，则 A<sub>0</sub> = ____，A<sub>1</sub> = ____，A<sub>2</sub> = ____。</p></div></div>
+</div>
+
+<div class="egroup"><h3>二、（10 分）</h3>
+<div class="eq"><span class="en">2</span><div class="eb"><p>已知函数 y = f(x) 在节点 1、2、3 处的函数值分别为 2、4、12，且 f′(2) = 3，求 f(x) 的三次插值多项式 P<sub>3</sub>(x)，并写出余项 R<sub>3</sub>(x)。</p></div></div>
+</div>
+
+<div class="egroup"><h3>三、（10 分）</h3>
+<div class="eq"><span class="en">3</span><div class="eb"><p>针对积分 I = ∫<sub>0</sub><sup>1</sup> sin x dx，试用复化 Simpson 公式 S<sub>n</sub> 计算。若使 |I − S<sub>n</sub>| &lt; 10<sup>−5</sup>，问应取 n 为多少？并求此近似值。</p></div></div>
+</div>
+
+<div class="egroup"><h3>四、（10 分）</h3>
+<div class="eq"><span class="en">4</span><div class="eb"><p>已知函数值列表如下，试用 y = ae<sup>bx</sup> 拟合这组数据，并求均方误差（保留四位小数）。</p>
+<table class="tbl"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>y</th><td>0.03663</td><td>0.27067</td><td>2</td><td>14.77811</td><td>109.29630</td></tr></table></div></div>
+</div>
+
+<div class="egroup"><h3>五、（10 分）</h3>
+<div class="eq"><span class="en">5</span><div class="eb"><p>请给出求解方程组</p>
+<div class="eqs"><div>10x<sub>1</sub> + x<sub>3</sub> − 5x<sub>4</sub> = −7</div><div>x<sub>1</sub> + 8x<sub>2</sub> − 3x<sub>3</sub> = 11</div><div>3x<sub>1</sub> + 2x<sub>2</sub> − 8x<sub>3</sub> + x<sub>4</sub> = 23</div><div>x<sub>1</sub> − 2x<sub>2</sub> + 2x<sub>3</sub> + 7x<sub>4</sub> = 17</div></div>
+<p>的 Jacobi 和 Gauss-Seidel 迭代格式，判断其收敛性；若收敛则从初值 x<sup>(0)</sup> = (0, 0, 0, 0) 出发，迭代计算 1 次，给出 x<sup>(1)</sup> = (x<sub>1</sub><sup>(1)</sup>, x<sub>2</sub><sup>(1)</sup>, x<sub>3</sub><sup>(1)</sup>, x<sub>4</sub><sup>(1)</sup>)。</p></div></div>
+</div>
+
+<div class="egroup"><h3>六、（10 分）</h3>
+<div class="eq"><span class="en">6</span><div class="eb"><p>求方程 e<sup>x</sup> + x = 2 的根。</p><div class="esubs"><span>(1) 取初始值 x<sub>0</sub> = 0.5，若用迭代格式 x<sub>n+1</sub> = ln(2 − x<sub>n</sub>)，迭代是否收敛，说明理由；</span><span>(2) 根据所学知识选用适当的方法求上述方程的近似根，要求误差小于 10<sup>−2</sup>。</span></div></div></div>
+</div>
+
+<div class="egroup"><h3>七、（10 分）</h3>
+<div class="eq"><span class="en">7</span><div class="eb"><p>求解初值问题</p>
+<div class="eqs"><div>y′ + y − x − 1 = 0</div><div>y(0) = 1</div></div>
+<p>取步长 h = 0.1，分别写出显式（向前）Euler 法、隐式（向后）Euler 法、梯形法和改进 Euler 法的求解公式，并给出各公式收敛的精度。</p></div></div>
+</div>
+
+<div class="egroup"><h3>八、（10 分）</h3>
+<div class="eq"><span class="en">8</span><div class="eb"><p>用改进欧拉法求解初值问题</p>
+<div class="eqs"><div>y′ = y − xy<sup>2</sup>　(0 &lt; x ≤ 2)</div><div>y(0) = 1</div></div>
+<p>取步长 h = 0.1 计算 y(0.2)，并与准确解比较（保留 4 位小数）。</p></div></div>
+</div>
+</div>
+
+<!-- ===================== 2022 级 ===================== -->
+<div class="exam">
+<div class="ehead"><h2>西南石油大学《数值分析》期末考试试卷</h2><p class="emeta"><b>2022 级 第一套（100 分）</b>　课程编码 S2222202 · 闭卷 100 分钟（允许携带计算器）· 适用专业年级：2022 年 · 6 页</p></div>
+
+<div class="egroup"><h3>一、填空题（每空 3 分，共 30 分）</h3>
+<div class="eq"><span class="en">1</span><div class="eb"><p>已知近似数 x* 的相对误差限为 0.3%，则 x* 应取 ____ 位有效数字。</p></div></div>
+<div class="eq"><span class="en">2</span><div class="eb"><p>求方程 f(x) = x<sup>3</sup> − x − 1 = 0 在区间 [1.0, 1.5] 内的根，要求准确到小数点后两位，需二分 ____ 次可达到精度要求。</p></div></div>
+<div class="eq"><span class="en">3</span><div class="eb"><p>若某种常微分方程数值方法的局部截断误差是 O(h<sup>4</sup>)，则该公式是 ____ 阶方法。</p></div></div>
+<div class="eq"><span class="en">4</span><div class="eb"><p>为了避免两相近数相减，ln(x − √(x<sup>2</sup> − 1))（x ≫ 1）应变形为 ____。</p></div></div>
+<div class="eq"><span class="en">5</span><div class="eb"><p>若 f(x) = 2x<sup>6</sup> − 3x<sup>5</sup> + x<sup>3</sup> + 1，则其 6 阶差商 f[3<sup>0</sup>, 3<sup>1</sup>, …, 3<sup>6</sup>] 为 ____。</p></div></div>
+<div class="eq"><span class="en">6</span><div class="eb"><p>设矩阵 A = [1, 0, 8; 2, −2, 0; 1, −1, −7]，则 ‖A‖<sub>∞</sub> = ____。</p></div></div>
+<div class="eq"><span class="en">7</span><div class="eb"><p>迭代公式 x<sub>k+1</sub> = φ(x<sub>k</sub>) 是 p 阶收敛的，则 lim<sub>k→∞</sub> (x<sub>k+1</sub> − x*)/(x<sub>k</sub> − x*)<sup>p</sup> = ____。</p></div></div>
+<div class="eq"><span class="en">8</span><div class="eb"><p>给定插值条件 y(x<sub>i</sub>) = y<sub>i</sub>、y′(x<sub>i</sub>) = m<sub>i</sub>（i = 0, 1, 2, …, n），其中 x<sub>i</sub> 为互异节点，则给定的条件可以确定一个次数不超过 ____ 次的插值多项式。</p></div></div>
+<div class="eq"><span class="en">9</span><div class="eb"><p>设 A = [2, −1, 1; 1, 1, 1; 1, 1, −2]，则 A 的 Doolittle 分解 A = ____。</p></div></div>
+<div class="eq"><span class="en">10</span><div class="eb"><p>迭代求解非线性方程中，对序列 x<sub>0</sub>、x<sub>1</sub>、x<sub>2</sub> 进行 Aitken 加速计算得到的改进值为 x* = ____。</p></div></div>
+</div>
+
+<div class="egroup"><h3>二、（10 分）</h3>
+<div class="eq"><span class="en">2</span><div class="eb"><p>已知函数值表：x = 0, −1, 2 对应的 f(x) = 1, 5, −1，试用拉格朗日二次插值多项式求 f(x) 的近似表达式。</p></div></div>
+</div>
+
+<div class="egroup"><h3>三、（10 分）</h3>
+<div class="eq"><span class="en">3</span><div class="eb"><p>已知函数 y = f(x) 的数据表如下表所示，试用最小二乘法求形如 y = a<sub>0</sub> + a<sub>1</sub>x + a<sub>2</sub>x<sup>2</sup> 的拟合多项式，并计算均方误差。</p>
+<table class="tbl"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>y</th><td>1</td><td>2</td><td>3</td><td>2</td><td>1</td></tr></table></div></div>
+</div>
+
+<div class="egroup"><h3>四、（10 分）</h3>
+<div class="eq"><span class="en">4</span><div class="eb"><p>已知某数值求积公式为 ∫<sub>−1</sub><sup>1</sup> f(x) dx ≈ (1/3)[f(−1) + 2f(x<sub>1</sub>) + 3f(x<sub>2</sub>)]，试确定其求积节点 x<sub>1</sub>、x<sub>2</sub> 以使代数精度尽量高，并确定其代数精度的次数。</p></div></div>
+</div>
+
+<div class="egroup"><h3>五、（10 分）</h3>
+<div class="eq"><span class="en">5</span><div class="eb"><p>已知函数 y = f(x) 的数据如表所示，保留 4 位小数完成：(1) 计算各阶差商并填表；(2) 尽可能准确地计算 I = ∫<sub>0.4</sub><sup>0.9</sup> f(x) dx。</p>
+<table class="tbl"><tr><th>k</th><th>x<sub>k</sub></th><th>f(x<sub>k</sub>)</th><th>一阶差商</th><th>二阶差商</th><th>三阶差商</th><th>四阶差商</th></tr>
+<tr><td>0</td><td>0.40</td><td>0.41075</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0.55</td><td>0.57815</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>0.65</td><td>0.69675</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0.80</td><td>0.88811</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0.90</td><td>1.20152</td><td></td><td></td><td></td><td></td></tr></table></div></div>
+</div>
+
+<div class="egroup"><h3>六、（10 分）</h3>
+<div class="eq"><span class="en">6</span><div class="eb"><p>请给出求解方程组</p>
+<div class="eqs"><div>4x<sub>1</sub> − 2x<sub>3</sub> = 4</div><div>x<sub>1</sub> + 4x<sub>2</sub> − 2x<sub>3</sub> = 1</div><div>3x<sub>1</sub> − 5x<sub>2</sub> + x<sub>3</sub> = 2</div></div>
+<p>的 Gauss-Seidel 迭代格式，判断其收敛性；若收敛则从初值 x<sup>(0)</sup> = (0, 0, 0) 出发，迭代计算 2 次，给出 x<sup>(1)</sup> = (x<sub>1</sub><sup>(1)</sup>, x<sub>2</sub><sup>(1)</sup>, x<sub>3</sub><sup>(1)</sup>)、x<sup>(2)</sup> = (x<sub>1</sub><sup>(2)</sup>, x<sub>2</sub><sup>(2)</sup>, x<sub>3</sub><sup>(2)</sup>)。</p></div></div>
+</div>
+
+<div class="egroup"><h3>七、（10 分）</h3>
+<div class="eq"><span class="en">7</span><div class="eb"><p>Romberg 算法计算 I = ∫<sub>−1</sub><sup>1</sup> e<sup>−x<sup>2</sup></sup> dx，下表已给出部分数据，请完善表格并给出主要计算步骤，保留 4 位小数。</p>
+<table class="tbl"><tr><th>k</th><th>T<sub>2<sup>k</sup></sub></th><th>S<sub>2<sup>k−1</sup></sub></th><th>C<sub>2<sup>k−2</sup></sub></th><th>R<sub>2<sup>k−3</sup></sub></th></tr>
+<tr><td>0</td><td>0.7358</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td></td><td>1.5786</td><td></td><td></td></tr>
+<tr><td>2</td><td>1.4627</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>1.4860</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>1.4917</td><td></td><td></td><td></td></tr></table></div></div>
+</div>
+
+<div class="egroup"><h3>八、（10 分）</h3>
+<div class="eq"><span class="en">8</span><div class="eb"><p>用三角分解法求解线性方程组</p>
+<div class="eqs"><div>[2, −1, 3, −2; −4, 5, −7, 5; 4, 7, 1, 0; 8, 2, 16, −8] · [x<sub>1</sub>; x<sub>2</sub>; x<sub>3</sub>; x<sub>4</sub>] = [−4; 15; 16; −12]</div></div></div></div>
+</div>
+</div>
+
+<!-- ===================== 2021 级 ===================== -->
+<div class="exam">
+<div class="ehead"><h2>西南石油大学《数值分析》期末考试试卷</h2><p class="emeta"><b>2021 级 第一套（100 分）</b>　课程编码 S2222202 · 闭卷 100 分钟（允许携带计算器）· 适用专业年级：2021 年 · 6 页</p></div>
+
+<div class="egroup"><h3>一、填空题（每空 3 分，共 30 分）</h3>
+<div class="eq"><span class="en">1</span><div class="eb"><p>设 x 和 y 的相对误差均为 0.001，则 xy 的相对误差约为 ____。</p></div></div>
+<div class="eq"><span class="en">2</span><div class="eb"><p>应用牛顿迭代格式求解 x<sup>2</sup> − 3 = 0，取初值 x<sub>0</sub> = 2，要精确到 ε = (1/2)×10<sup>−6</sup> 需要迭代次数至少为 ____ 次。</p></div></div>
+<div class="eq"><span class="en">3</span><div class="eb"><p>求积公式 ∫<sub>0</sub><sup>1</sup> f(x) dx ≈ (2/3)f(0) + (1/3)f(1) + (1/6)f′(0) 具有 2 次代数精度，那么其余项 R[f] = ____。</p></div></div>
+<div class="eq"><span class="en">4</span><div class="eb"><p>设二阶矩阵 A = [1, 0; 3, 1]，则 cond<sub>1</sub>(A) = ____。</p></div></div>
+<div class="eq"><span class="en">5</span><div class="eb"><p>设 f(x) = x<sup>6</sup> + 2x<sup>5</sup> − 3x<sup>4</sup> + 1，则 f[−1, 0, 1] = ____；若 h = 1，则 Δ<sup>6</sup>f = ____。</p></div></div>
+<div class="eq"><span class="en">6</span><div class="eb"><p>已知迭代函数 x<sub>k+1</sub> = 2x<sub>k</sub><sup>3</sup> − 6x<sub>k</sub><sup>2</sup> + 6x<sub>k</sub> − 1，求根 x* = 1 是 ____ 阶收敛。</p></div></div>
+<div class="eq"><span class="en">7</span><div class="eb"><p>矩阵 A = [4, −1, 1; −1, 4.25, 2.75; 1, 2.75, 3.5] 进行 LU 分解（Doolittle 分解），则一般上三角矩阵 U = ____。</p></div></div>
+<div class="eq"><span class="en">8</span><div class="eb"><p>将 [a, b] 划分为 n 等份，复化梯形求积公式 T<sub>n</sub> = ____，截断误差 R<sub>T</sub> = ____。</p></div></div>
+</div>
+
+<div class="egroup"><h3>二、（12 分）</h3>
+<div class="eq"><span class="en">2</span><div class="eb"><p>已知 f(x) = ln x 的数值表如下表所示，用线性插值及二次插值计算 ln 0.55 的近似值，并根据选取节点计算误差。</p>
+<table class="tbl"><tr><th>x</th><td>0.4</td><td>0.5</td><td>0.6</td><td>0.7</td><td>0.8</td></tr><tr><th>ln x</th><td>−0.916291</td><td>−0.693147</td><td>−0.510826</td><td>−0.356675</td><td>−0.223144</td></tr></table></div></div>
+</div>
+
+<div class="egroup"><h3>三、（10 分）</h3>
+<div class="eq"><span class="en">3</span><div class="eb"><p>在低温过程中，函数 y 依赖于温度 θ（℃）的实验数据为：</p>
+<table class="tbl"><tr><th>θ</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y</th><td>0.8</td><td>1.5</td><td>1.8</td><td>2.0</td></tr></table>
+<p>试用最小二乘法确定 y = aθ + bθ<sup>2</sup> 中的参数 a、b，并计算平方误差。</p></div></div>
+</div>
+
+<div class="egroup"><h3>四、（12 分）</h3>
+<div class="eq"><span class="en">4</span><div class="eb"><p>求解非线性方程 e<sup>x</sup> + 10x − 2 = 0，精确到 ε = (1/2)×10<sup>−3</sup>。</p><div class="esubs"><span>1. 在区间 [0, 1] 内用二分法，要分多少次；</span><span>2. 用迭代法 x<sub>k+1</sub> = (2 − e<sup>x<sub>k</sub></sup>)/10，取初值 x<sub>0</sub> = 0，要迭代多少次。（写出计算过程）</span></div></div></div>
+</div>
+
+<div class="egroup"><h3>五、（12 分）</h3>
+<div class="eq"><span class="en">5</span><div class="eb"><p>已知方程组</p>
+<div class="eqs"><div>x<sub>1</sub> + 0.2x<sub>2</sub> = 1.2</div><div>3x<sub>1</sub> + x<sub>2</sub> = 4</div></div>
+<p>判别用雅可比（Jacobi）迭代法和高斯-赛德尔（Gauss-Seidel）迭代法是否收敛？若迭代法收敛，给定迭代初值 x<sup>(0)</sup> = (0, 0)<sup>T</sup>，迭代计算两次停止。</p></div></div>
+</div>
+
+<div class="egroup"><h3>六、（12 分）</h3>
+<div class="eq"><span class="en">6</span><div class="eb"><p>利用所学数值积分知识计算下表给定函数的积分，要求精度尽可能高（小数点后保留四位）。</p>
+<table class="tbl"><tr><th>x</th><td>0</td><td>0.12</td><td>0.24</td><td>0.36</td><td>0.48</td><td>0.60</td><td>0.72</td><td>0.84</td><td>1</td></tr><tr><th>y</th><td>0</td><td>0.34641</td><td>0.489898</td><td>0.6</td><td>0.69282</td><td>0.774597</td><td>0.848528</td><td>0.916515</td><td>1</td></tr></table></div></div>
+</div>
+
+<div class="egroup"><h3>七、（12 分）</h3>
+<div class="eq"><span class="en">7</span><div class="eb"><p>用改进的欧拉方法解</p>
+<div class="eqs"><div>y′ = x<sup>2</sup> + x − y</div><div>y(0) = 0</div></div>
+<p>取步长 h = 0.1 计算 y(0.2)，并与准确解相比较。</p></div></div>
+</div>
+</div>
+
+<!-- ===================== 参考答案 ===================== -->
+<div class="ansheet">
+<h2>参考答案</h2>
+<p class="note">〔官方〕= 原卷参考答案摘录；〔参考〕= 按题意演算的参考解答，非官方评分标准。〔官方〕中标“（校）”处为原答案页笔误，已给出校正值与说明。<br>
+2024 级答案（含补拍的第 1 页：一、二题）与 2022 级答案完整；2021 级原册只拍到答案第 29 页（五题后半、六、七），故一至四题与五题前半用〔参考〕。</p>
+
+<!-- 2024 answers -->
+<div class="ablock"><h3>2024 级 第一套（100 分）</h3>
+<div class="arow"><b>一、1</b><div><p>〔官方〕1/4 × 10<sup>−4</sup>。x* = 2.8452 有 5 位有效数字，首位 a<sub>1</sub> = 2，相对误差限 ≤ 1/(2a<sub>1</sub>) × 10<sup>−(5−1)</sup> = 1/4 × 10<sup>−4</sup>。（更紧的实际舍入界为 (0.5 × 10<sup>−4</sup>)/2.8452 ≈ 1.76 × 10<sup>−5</sup>。）</p></div></div>
+<div class="arow"><b>一、2</b><div><p>〔官方〕5，3，15（校）。‖A‖<sub>∞</sub> = max{3+2, |−2|+1} = 5，‖X‖<sub>∞</sub> = max{2, 3} = 3，‖AX‖<sub>∞</sub> ≤ ‖A‖<sub>∞</sub>‖X‖<sub>∞</sub> = 15。原答案页印作“5, 3, 1.5”，末位小数点系笔误。</p></div></div>
+<div class="arow"><b>一、3</b><div><p>〔官方〕|φ′(x)| &lt; 1（在根的邻域内）。</p></div></div>
+<div class="arow"><b>一、4</b><div><p>〔官方〕−1/3。差商表：f[0,1] = 2，f[1,2] = 1，f[2,3] = −2；f[0,1,2] = (1−2)/(2−0) = −1/2，f[1,2,3] = (−2−1)/(3−1) = −3/2；f[0,1,2,3] = (−3/2 + 1/2)/(3−0) = −1/3。</p></div></div>
+<div class="arow"><b>一、5</b><div><p>〔官方〕|R<sub>2</sub>(1.5)| ≤ 1/16 = 0.0625。R<sub>2</sub>(x) = −cos(ξ)/3! · (x−0)(x−1)(x−2)，|R<sub>2</sub>(1.5)| ≤ (1/6)×1.5×0.5×0.5 = 1/16。</p></div></div>
+<div class="arow"><b>一、6</b><div><p>〔官方〕A<sub>0</sub> = 3/4，A<sub>1</sub> = 0，A<sub>2</sub> = 9/4。由 f = 1, x, x<sup>2</sup> 代入：A<sub>0</sub> + A<sub>1</sub> + A<sub>2</sub> = ∫<sub>−1</sub><sup>2</sup>1 dx = 3，−A<sub>0</sub> + A<sub>2</sub> = ∫<sub>−1</sub><sup>2</sup>x dx = 3/2，A<sub>0</sub> + A<sub>2</sub> = ∫<sub>−1</sub><sup>2</sup>x<sup>2</sup> dx = 3，解得 A<sub>0</sub> = 3/4、A<sub>1</sub> = 0、A<sub>2</sub> = 9/4。</p></div></div>
+<div class="arow"><b>二、</b><div><p>〔官方〕由 f(1) = 2、f(2) = 4、f(3) = 12 得 f[1,2] = 2，f[2,3] = 8，f[1,2,3] = (8−2)/(3−1) = 3。先写二次插值 N<sub>2</sub>(x) = 2 + 2(x−1) + 3(x−1)(x−2)。设 P<sub>3</sub>(x) = N<sub>2</sub>(x) + a(x−1)(x−2)(x−3)。因 N<sub>2</sub>′(2) = 2 + 3 = 5，而 (x−1)(x−2)(x−3) 在 x = 2 处导数为 (2−1)(2−3) = −1，故 P<sub>3</sub>′(2) = 5 − a = 3 ⇒ a = 2。于是
+P<sub>3</sub>(x) = 2 + 2(x−1) + 3(x−1)(x−2) + 2(x−1)(x−2)(x−3) = 2x<sup>3</sup> − 9x<sup>2</sup> + 15x − 6。
+余项 R<sub>3</sub>(x) = f(x) − P<sub>3</sub>(x) = f<sup>(4)</sup>(ξ)/4! · (x−1)(x−2)<sup>2</sup>(x−3)，ξ 介于节点 1、2、3 与 x 之间。</p></div></div>
+<div class="arow"><b>三、</b><div><p>〔官方〕f(x) = sin x，f<sup>(4)</sup>(x) = sin x，|f<sup>(4)</sup>(η)| ≤ sin 1。复化 Simpson 余项 R<sub>n</sub> = I − S<sub>n</sub> = −(b−a)/2880 · h<sup>4</sup> f<sup>(4)</sup>(η) = −1/2880 · (1/n)<sup>4</sup> sin η。由 |R<sub>n</sub>| &lt; 10<sup>−5</sup> 需 n<sup>4</sup> &gt; sin 1/(2880 × 10<sup>−5</sup>) ≈ 29.22，n &gt; 2.32，取 n = 3（区间 6 等分，步长 1/6）。
+S<sub>3</sub> = 1/18 · [sin 0 + sin 1 + 2sin(1/3) + 2sin(2/3) + 4sin(1/6) + 4sin(1/2) + 4sin(5/6)] ≈ 0.4596997。</p></div></div>
+<div class="arow"><b>四、</b><div><p>〔官方〕y = ae<sup>bx</sup> 两边取对数：ln y = ln a + bx。令 φ<sub>0</sub> = 1、φ<sub>1</sub> = x，数据 (x, ln y) 为 (−2, −3.30689)、(−1, −1.30685)、(0, 0.69315)、(1, 2.69315)、(2, 4.69406)。法方程组
+[[5, 0], [0, 10]] · [ln a; b] = [3.46662; 20.0019]，解得 ln a ≈ 0.693324，b ≈ 2.00019，即 a ≈ 2.0004，b ≈ 2.0002。故 y ≈ 2.0004 e<sup>2.0002x</sup>。
+平方误差和 Σ(y<sub>i</sub> − ae<sup>bx<sub>i</sub></sup>)<sup>2</sup> ≈ 0.0012（按 a = 2.0004、b = 2.0002 计；若在 ln y 残差上算则为 3.2×10<sup>−7</sup>）。</p></div></div>
+<div class="arow"><b>五、</b><div><p>〔官方〕系数矩阵 A 严格对角占优（10 &gt; 1+5，8 &gt; 1+3，8 &gt; 3+2+1，7 &gt; 1+2+2），故 Jacobi 与 Gauss-Seidel 迭代均收敛。
+Jacobi 格式：x<sub>1</sub><sup>(k+1)</sup> = (−7 − x<sub>3</sub><sup>(k)</sup> + 5x<sub>4</sub><sup>(k)</sup>)/10，x<sub>2</sub><sup>(k+1)</sup> = (11 − x<sub>1</sub><sup>(k)</sup> + 3x<sub>3</sub><sup>(k)</sup>)/8，x<sub>3</sub><sup>(k+1)</sup> = (3x<sub>1</sub><sup>(k)</sup> + 2x<sub>2</sub><sup>(k)</sup> + x<sub>4</sub><sup>(k)</sup> − 23)/8，x<sub>4</sub><sup>(k+1)</sup> = (17 − x<sub>1</sub><sup>(k)</sup> + 2x<sub>2</sub><sup>(k)</sup> − 2x<sub>3</sub><sup>(k)</sup>)/7。由 x<sup>(0)</sup> = 0 得 x<sup>(1)</sup> = (−7/10, 11/8, −23/8, 17/7)<sup>T</sup>。
+Gauss-Seidel 格式：x<sub>1</sub><sup>(k+1)</sup> = (−7 − x<sub>3</sub><sup>(k)</sup> + 5x<sub>4</sub><sup>(k)</sup>)/10，x<sub>2</sub><sup>(k+1)</sup> = (11 − x<sub>1</sub><sup>(k+1)</sup> + 3x<sub>3</sub><sup>(k)</sup>)/8，x<sub>3</sub><sup>(k+1)</sup> = (3x<sub>1</sub><sup>(k+1)</sup> + 2x<sub>2</sub><sup>(k+1)</sup> + x<sub>4</sub><sup>(k)</sup> − 23)/8，x<sub>4</sub><sup>(k+1)</sup> = (17 − x<sub>1</sub><sup>(k+1)</sup> + 2x<sub>2</sub><sup>(k+1)</sup> − 2x<sub>3</sub><sup>(k+1)</sup>)/7。由 x<sup>(0)</sup> = 0 得
+x<sup>(1)</sup> = (−7/10, 117/80, −887/320, 4187/1120)<sup>T</sup> ≈ (−0.7, 1.4625, −2.771875, 3.73839)<sup>T</sup>。
+原答案页印作 (−7/10, 117/80, 887/40, −949/40)<sup>T</sup>，后两个分量漏除对角线元（校）。</p></div></div>
+<div class="arow"><b>六、</b><div><p>〔官方〕(1) φ(x) = ln(2−x)，φ′(x) = 1/(x−2)。取含 x<sub>0</sub> = 0.5 的区间 [0.3, 0.6]，φ([0.3, 0.6]) ⊂ [0.3, 0.6]，且 max<sub>x∈[0.3,0.6]</sub>|φ′(x)| = 1/1.4 ≈ 0.714 &lt; 1，故迭代 x<sub>n+1</sub> = ln(2−x<sub>n</sub>) 收敛。
+(2) 用 Newton 法：x<sub>n+1</sub> = x<sub>n</sub> − (e<sup>x<sub>n</sub></sup> + x<sub>n</sub> − 2)/(e<sup>x<sub>n</sub></sup> + 1)。取 x<sub>0</sub> = 0.5，依次得 x<sub>1</sub> ≈ 0.443852，x<sub>2</sub> ≈ 0.442855，x<sub>3</sub> ≈ 0.442854，x<sub>4</sub> ≈ 0.442854，故 x* ≈ 0.442854（误差远小于 10<sup>−2</sup>）。</p></div></div>
+<div class="arow"><b>七、</b><div><p>〔官方〕记 f(x, y) = x + 1 − y，h = 0.1。
+显式（向前）Euler 法：y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>) = y<sub>n</sub> + 0.1(x<sub>n</sub> + 1 − y<sub>n</sub>) = 0.1x<sub>n</sub> + 0.9y<sub>n</sub> + 0.1，1 阶。
+隐式（向后）Euler 法：y<sub>n+1</sub> = y<sub>n</sub> + 0.1(x<sub>n+1</sub> + 1 − y<sub>n+1</sub>)，x<sub>n+1</sub> = x<sub>n</sub> + 0.1，解出 y<sub>n+1</sub> = (0.1x<sub>n</sub> + y<sub>n</sub> + 0.11)/1.1，1 阶。
+梯形法：y<sub>n+1</sub> = y<sub>n</sub> + (h/2)[f(x<sub>n</sub>, y<sub>n</sub>) + f(x<sub>n+1</sub>, y<sub>n+1</sub>)]，解出 y<sub>n+1</sub> = (0.1x<sub>n</sub> + 0.95y<sub>n</sub> + 0.105)/1.05，2 阶。
+改进 Euler 法：ȳ<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)，y<sub>n+1</sub> = y<sub>n</sub> + (h/2)[f(x<sub>n</sub>, y<sub>n</sub>) + f(x<sub>n+1</sub>, ȳ<sub>n+1</sub>)]，化简得 y<sub>n+1</sub> = 0.095x<sub>n</sub> + 0.905y<sub>n</sub> + 0.1，2 阶。</p></div></div>
+<div class="arow"><b>八、</b><div><p>〔官方〕f(x, y) = y − xy<sup>2</sup>，h = 0.1。
+ȳ<sub>1</sub> = y<sub>0</sub> + h f(x<sub>0</sub>, y<sub>0</sub>) = 1 + 0.1(1 − 0) = 1.1；y<sub>1</sub> = y<sub>0</sub> + (h/2)[f(x<sub>0</sub>, y<sub>0</sub>) + f(x<sub>1</sub>, ȳ<sub>1</sub>)] = 1 + 0.05[1 + (1.1 − 0.1×1.1<sup>2</sup>)] = 1.09895。
+ȳ<sub>2</sub> = 1.09895 + 0.1(1.09895 − 0.1×1.09895<sup>2</sup>) ≈ 1.19677；y<sub>2</sub> = 1.09895 + 0.05[(1.09895 − 0.1×1.09895<sup>2</sup>) + (1.19677 − 0.2×1.19677<sup>2</sup>)] ≈ 1.1934。
+准确解：令 u = 1/y，由 y′ = y − xy<sup>2</sup> 得 u′ + u = x，u(0) = 1，解得 u = x − 1 + 2e<sup>−x</sup>，故 y = 1/(x − 1 + 2e<sup>−x</sup>)，y(0.2) ≈ 1.1941，误差 y<sub>2</sub> − y(0.2) ≈ −0.0007（绝对值 0.0007）。</p></div></div>
+</div>
+
+<!-- 2022 answers -->
+<div class="ablock"><h3>2022 级 第一套（100 分）</h3>
+<div class="arow"><b>一、</b><div><p>〔官方〕1. 3；2. 6；3. 3；4. ln[1/(x + √(x<sup>2</sup>−1))] = −ln(x + √(x<sup>2</sup>−1))；5. 2；6. 9；7. 常数 C（非零；对 p 阶不动点迭代，此极限为 φ<sup>(p)</sup>(x*)/p!）；8. 2n + 1；9. A = LU，其中 L = [1, 0, 0; 1/2, 1, 0; 1/2, 1, 1]，U = [2, −1, 1; 0, 3/2, 1/2; 0, 0, −3]；10. (x<sub>0</sub>x<sub>2</sub> − x<sub>1</sub><sup>2</sup>)/(x<sub>0</sub> − 2x<sub>1</sub> + x<sub>2</sub>)。</p></div></div>
+<div class="arow"><b>二、</b><div><p>〔官方〕以 x<sub>0</sub> = 0、x<sub>1</sub> = −1、x<sub>2</sub> = 2 为节点：
+l<sub>0</sub>(x) = (x+1)(x−2)/[(0+1)(0−2)] = −(x−2)(x+1)/2；l<sub>1</sub>(x) = x(x−2)/[(−1)(−3)] = x(x−2)/3；l<sub>2</sub>(x) = x(x+1)/[(2)(3)] = x(x+1)/6。
+L<sub>2</sub>(x) = y<sub>0</sub>l<sub>0</sub>(x) + y<sub>1</sub>l<sub>1</sub>(x) + y<sub>2</sub>l<sub>2</sub>(x) = 1·l<sub>0</sub> + 5·l<sub>1</sub> + (−1)·l<sub>2</sub> = x<sup>2</sup> − 3x + 1。</p></div></div>
+<div class="arow"><b>三、</b><div><p>〔官方〕取基函数 φ<sub>0</sub> = 1、φ<sub>1</sub> = x、φ<sub>2</sub> = x<sup>2</sup>，法方程组为
+[[5, 0, 10], [0, 10, 0], [10, 0, 34]] · [a<sub>0</sub>; a<sub>1</sub>; a<sub>2</sub>] = [9; 0; 12]；解得 a<sub>0</sub> = 2.657，a<sub>1</sub> = 0，a<sub>2</sub> = −0.429，即 p<sub>2</sub>(x) = 2.657 − 0.429x<sup>2</sup>。平方误差和 Σ(y<sub>i</sub> − p<sub>2</sub>(x<sub>i</sub>))<sup>2</sup> ≈ 0.2286（按精确系数算为 0.22857）。</p></div></div>
+<div class="arow"><b>四、</b><div><p>〔官方〕分别取 f = 1, x, x<sup>2</sup>：
+f = 1：1/3(1 + 2 + 3) = 2；f = x：(1/3)(−1 + 2x<sub>1</sub> + 3x<sub>2</sub>) = 0 ⇒ 2x<sub>1</sub> + 3x<sub>2</sub> = 1；f = x<sup>2</sup>：(1/3)(1 + 2x<sub>1</sub><sup>2</sup> + 3x<sub>2</sub><sup>2</sup>) = 2/3 ⇒ 2x<sub>1</sub><sup>2</sup> + 3x<sub>2</sub><sup>2</sup> = 1。
+由 3x<sub>2</sub> = 1 − 2x<sub>1</sub> 代入得 2x<sub>1</sub><sup>2</sup> + (1 − 2x<sub>1</sub>)<sup>2</sup>/3 = 1 ⇒ 10x<sub>1</sub><sup>2</sup> − 4x<sub>1</sub> − 2 = 0 ⇒ x<sub>1</sub> = (1 ∓ √6)/5，x<sub>2</sub> = (3 ± 2√6)/15。
+取 x<sub>1</sub> = (1 − √6)/5 ≈ −0.2899，x<sub>2</sub> = (3 + 2√6)/15 ≈ 0.5266（另一组交换位置等价）。对 f = x<sup>3</sup>：左边 (1/3)(−1 + 2x<sub>1</sub><sup>3</sup> + 3x<sub>2</sub><sup>3</sup>) ≠ 0 = 右边 ∫<sub>−1</sub><sup>1</sup>x<sup>3</sup>dx，故代数精度为 2 次。</p></div></div>
+<div class="arow"><b>五、</b><div>
+<table class="tbl"><tr><th>k</th><th>x<sub>k</sub></th><th>f(x<sub>k</sub>)</th><th>一阶差商</th><th>二阶差商</th><th>三阶差商</th><th>四阶差商</th></tr>
+<tr><td>0</td><td>0.40</td><td>0.41075</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0.55</td><td>0.57815</td><td>1.11600</td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>0.65</td><td>0.69675</td><td>1.16800</td><td>0.28000</td><td></td><td></td></tr>
+<tr><td>3</td><td>0.80</td><td>0.88811</td><td>1.27573</td><td>0.35893</td><td>0.19733</td><td></td></tr>
+<tr><td>4</td><td>0.90</td><td>1.20152</td><td>3.13410</td><td>7.43347</td><td>20.21295</td><td>40.03123</td></tr></table>
+<p>〔官方〕(2) 对相邻数据作分段梯形：I ≈ Σ (x<sub>k+1</sub> − x<sub>k</sub>)/2 · [f(x<sub>k</sub>) + f(x<sub>k+1</sub>)]
+= 0.075 × 0.98890 + 0.05 × 1.27490 + 0.075 × 1.58486 + 0.05 × 2.08963 = 0.3612585 ≈ 0.3613。</p></div></div>
+<div class="arow"><b>六、</b><div><p>〔官方〕Gauss-Seidel 迭代格式：
+x<sub>1</sub><sup>(k+1)</sup> = 1 + x<sub>3</sub><sup>(k)</sup>/2；x<sub>2</sub><sup>(k+1)</sup> = (1 − x<sub>1</sub><sup>(k+1)</sup> + 2x<sub>3</sub><sup>(k)</sup>)/4；x<sub>3</sub><sup>(k+1)</sup> = 2 − 3x<sub>1</sub><sup>(k+1)</sup> + 5x<sub>2</sub><sup>(k+1)</sup>。
+迭代矩阵 B<sub>G</sub> = [[0, 0, 1/2], [0, 0, 3/8], [0, 0, 3/8]]，f<sub>G</sub> = [1, 0, −1]<sup>T</sup>，x<sup>(k+1)</sup> = B<sub>G</sub>x<sup>(k)</sup> + f<sub>G</sub>。
+因 ‖B<sub>G</sub>‖<sub>∞</sub> = 3/8 &lt; 1（校：按行和最大值应为 max{1/2, 3/8, 3/8} = 1/2 &lt; 1，原答案页印作 3/8），故迭代收敛。
+x<sup>(1)</sup> = (1, 0, −1)<sup>T</sup>；x<sup>(2)</sup> = (1/2, −3/8, −11/8)<sup>T</sup>。</p></div></div>
+<div class="arow"><b>七、</b><div><p>〔官方〕记 T<sub>m</sub> 为 m 等分梯形值；S<sub>n</sub> = (4/3)T<sub>2n</sub> − (1/3)T<sub>n</sub>，C<sub>n</sub> = (16/15)S<sub>2n</sub> − (1/15)S<sub>n</sub>，R<sub>n</sub> = (64/63)C<sub>2n</sub> − (1/63)C<sub>n</sub>。完善后的表：</p>
+<table class="tbl"><tr><th>k</th><th>T<sub>2<sup>k</sup></sub></th><th>S<sub>2<sup>k−1</sup></sub></th><th>C<sub>2<sup>k−2</sup></sub></th><th>R<sub>2<sup>k−3</sup></sub></th></tr>
+<tr><td>0</td><td>0.7358</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1.3679</td><td>1.5786</td><td></td><td></td></tr>
+<tr><td>2</td><td>1.4627</td><td>1.4944</td><td>1.4887</td><td></td></tr>
+<tr><td>3</td><td>1.4860</td><td>1.4937</td><td>1.4937</td><td>1.4937</td></tr>
+<tr><td>4</td><td>1.4917</td><td>1.4937</td><td>1.4936</td><td>1.4936</td></tr></table>
+<p>故 I = ∫<sub>−1</sub><sup>1</sup> e<sup>−x<sup>2</sup></sup> dx ≈ 1.4936。</p></div></div>
+<div class="arow"><b>八、</b><div><p>〔官方〕对系数矩阵作 Doolittle 分解 A = LU：
+L = [1, 0, 0, 0; −2, 1, 0, 0; 2, 3, 1, 0; 4, 2, −3, 1]，U = [2, −1, 3, −2; 0, 3, −1, 1; 0, 0, −2, 1; 0, 0, 0, 1]。
+解 Ly = b 得 y = (−4, 7, 3, −1)<sup>T</sup>；解 Ux = y 得 x = (1, 2, −2, −1)<sup>T</sup>。</p></div></div>
+</div>
+
+<!-- 2021 answers -->
+<div class="ablock"><h3>2021 级 第一套（100 分）</h3>
+<div class="arow"><b>一、</b><div><p>〔参考〕1. ≈ 0.002（乘积的相对误差近似为两因子相对误差之和：0.001 + 0.001）；2. 3 次（x<sub>1</sub> = 1.75，x<sub>2</sub> ≈ 1.732142857，x<sub>3</sub> ≈ 1.732050810，|x<sub>3</sub> − √3| ≈ 2.4×10<sup>−9</sup> &lt; 0.5×10<sup>−6</sup>；若按相邻两次迭代差 |x<sub>k</sub> − x<sub>k−1</sub>| &lt; ε 判停，则需 4 次）；3. R[f] = −f‴(ξ)/72，ξ ∈ (0, 1)（由 f = x<sup>3</sup>：∫<sub>0</sub><sup>1</sup>x<sup>3</sup>dx − [0 + 1/3 + 0] = 1/4 − 1/3 = −1/12，而 f‴ = 6，故系数为 −1/72）；4. cond<sub>1</sub>(A) = ‖A‖<sub>1</sub>‖A<sup>−1</sup>‖<sub>1</sub> = 4 × 4 = 16（A<sup>−1</sup> = [1, 0; −3, 1]，两矩阵最大列和均为 4）；5. f[−1, 0, 1] = −2，Δ<sup>6</sup>f = 720（f(−1) = −3，f(0) = 1，f(1) = 1，差商 4、0、−2；f 为 6 次多项式且首项系数 1，6 阶差分 = 6! = 720）；6. 3 阶（φ(1) = 1，φ′(x) = 6x<sup>2</sup> − 12x + 6，φ′(1) = φ″(1) = 0，φ‴(1) = 12 ≠ 0）；7. U = [4, −1, 1; 0, 4, 3; 0, 0, 1]（对应 L = [1, 0, 0; −1/4, 1, 0; 1/4, 3/4, 1]）；8. T<sub>n</sub> = h/2 · [f(a) + 2Σ<sub>k=1</sub><sup>n−1</sup> f(x<sub>k</sub>) + f(b)]，R<sub>T</sub> = −(b−a)/12 · h<sup>2</sup>f″(η) = −(b−a)<sup>3</sup>/(12n<sup>2</sup>) · f″(η)，η ∈ (a, b)，h = (b−a)/n。</p></div></div>
+<div class="arow"><b>二、</b><div><p>〔参考〕(1) 线性插值取节点 x<sub>0</sub> = 0.5、x<sub>1</sub> = 0.6：
+L<sub>1</sub>(0.55) = ln 0.5 + (0.55 − 0.5)/(0.6 − 0.5) · (ln 0.6 − ln 0.5) = −0.693147 + 0.5 × 0.182321 = −0.6019865。
+与真值 ln 0.55 = −0.5978370 相比，误差 R<sub>1</sub>(0.55) = ln 0.55 − L<sub>1</sub>(0.55) ≈ 0.0041494（L<sub>1</sub> 偏小约 0.00415）。误差限：|R<sub>1</sub>| ≤ (M<sub>2</sub>/2)|(0.55−0.5)(0.55−0.6)|，M<sub>2</sub> = max<sub>[0.5,0.6]</sub>(1/x<sup>2</sup>) = 4，故 |R<sub>1</sub>| ≤ 2 × 0.0025 = 0.005。
+(2) 二次插值取节点 x<sub>0</sub> = 0.5、x<sub>1</sub> = 0.6、x<sub>2</sub> = 0.7：
+f[0.5, 0.6] = 1.82321，f[0.6, 0.7] = 1.54151，f[0.5, 0.6, 0.7] = (1.54151 − 1.82321)/0.2 = −1.4085。
+L<sub>2</sub>(0.55) = ln 0.5 + 0.05 × 1.82321 + 0.05 × (−0.05) × (−1.4085) = −0.693147 + 0.0911605 + 0.0035213 = −0.5984652。
+误差 R<sub>2</sub>(0.55) = ln 0.55 − L<sub>2</sub>(0.55) ≈ 0.0006280（L<sub>2</sub> 偏小约 0.000628）。误差限：|R<sub>2</sub>| ≤ (M<sub>3</sub>/6)|(0.05)(−0.05)(−0.15)|，M<sub>3</sub> = max<sub>[0.5,0.7]</sub>(2/x<sup>3</sup>) = 16，故 |R<sub>2</sub>| ≤ (16/6) × 0.000375 = 0.001。（表值 ln 0.7 原卷略糊，此处按标准值 −0.356675 录入。）</p></div></div>
+<div class="arow"><b>三、</b><div><p>〔参考〕模型 y = aθ + bθ<sup>2</sup>，取基 φ<sub>0</sub> = θ、φ<sub>1</sub> = θ<sup>2</sup>。由数据算得
+Σθ<sup>2</sup> = 30，Σθ<sup>3</sup> = 100，Σθ<sup>4</sup> = 354，Σθy = 17.2，Σθ<sup>2</sup>y = 55。
+法方程组 [[30, 100], [100, 354]] · [a; b] = [17.2; 55]，行列式 30×354 − 100<sup>2</sup> = 620，解得 a = 588.8/620 = 0.949677 ≈ 0.9497，b = −70/620 = −0.112903 ≈ −0.1129。故 y ≈ 0.9497θ − 0.1129θ<sup>2</sup>。
+平方误差 Σ(y<sub>i</sub> − aθ<sub>i</sub> − bθ<sub>i</sub><sup>2</sup>)<sup>2</sup> ≈ 0.005226 ≈ 0.0052。</p></div></div>
+<div class="arow"><b>四、</b><div><p>〔参考〕(1) f(0) = −1 &lt; 0，f(1) = e + 8 ≈ 10.718 &gt; 0，根在 (0, 1) 内。二分 n 次后区间长度为 2<sup>−n</sup>，取中点作为近似值误差不超过 2<sup>−(n+1)</sup>。要求 2<sup>−(n+1)</sup> ≤ 0.5×10<sup>−3</sup> = 1/2000，即 2<sup>n+1</sup> ≥ 2000，n + 1 ≥ 11，n ≥ 10，故至少二分 10 次（10 次后区间长 1/1024 ≈ 9.77×10<sup>−4</sup>，中点误差 ≤ 4.88×10<sup>−4</sup>；若按区间长度本身 ≤ 5×10<sup>−4</sup> 判停，则需 11 次）。
+(2) x<sub>k+1</sub> = φ(x<sub>k</sub>) = (2 − e<sup>x<sub>k</sub></sup>)/10，在 [0, 1] 上 |φ′(x)| = e<sup>x</sup>/10 ≤ e/10 ≈ 0.272 &lt; 1，迭代收敛。依次计算：x<sub>1</sub> = 0.1，x<sub>2</sub> ≈ 0.0894829，x<sub>3</sub> ≈ 0.0906391，x<sub>4</sub> ≈ 0.0905126，x<sub>5</sub> ≈ 0.0905265，…，根 x* ≈ 0.0905251。按相邻两次差判停：|x<sub>3</sub> − x<sub>2</sub>| ≈ 1.16×10<sup>−3</sup> &gt; 5×10<sup>−4</sup>，|x<sub>4</sub> − x<sub>3</sub>| ≈ 1.27×10<sup>−4</sup> &lt; 5×10<sup>−4</sup>，故迭代 4 次即可（此时 |x<sub>4</sub> − x*| ≈ 1.25×10<sup>−5</sup>；若直接与 x* 比较，x<sub>3</sub> 的误差 1.14×10<sup>−4</sup> 也已达标）。</p></div></div>
+<div class="arow"><b>五、</b><div><p>〔参考〕(1) Jacobi 迭代：x<sub>1</sub><sup>(k+1)</sup> = 1.2 − 0.2x<sub>2</sub><sup>(k)</sup>，x<sub>2</sub><sup>(k+1)</sup> = 4 − 3x<sub>1</sub><sup>(k)</sup>；迭代矩阵 B<sub>J</sub> = [[0, −0.2], [−3, 0]]，特征值 λ = ±√0.6 ≈ ±0.7746，谱半径 ρ(B<sub>J</sub>) = √0.6 &lt; 1，故 Jacobi 迭代收敛。x<sup>(1)</sup> = (1.2, 4)<sup>T</sup>，x<sup>(2)</sup> = (1.2 − 0.8, 4 − 3.6)<sup>T</sup> = (0.4, 0.4)<sup>T</sup>。
+(2) Gauss-Seidel 迭代：x<sub>1</sub><sup>(k+1)</sup> = 1.2 − 0.2x<sub>2</sub><sup>(k)</sup>，x<sub>2</sub><sup>(k+1)</sup> = 4 − 3x<sub>1</sub><sup>(k+1)</sup>；迭代矩阵 B<sub>G</sub> = [[0, −0.2], [0, 0.6]]，特征值 0、0.6，谱半径 ρ(B<sub>G</sub>) = 0.6 &lt; 1，故 Gauss-Seidel 迭代收敛。x<sup>(1)</sup> = (1.2, 4 − 3.6)<sup>T</sup> = (1.2, 0.4)<sup>T</sup>，x<sup>(2)</sup> = (1.2 − 0.08, 4 − 3.36)<sup>T</sup> = (1.12, 0.64)<sup>T</sup>。</p>
+<p>〔官方·答案页〕Gauss-Seidel 迭代矩阵 G = (D−L)<sup>−1</sup>U，|λI − G| = λ(λ − 0.6) = 0，ρ(G) = 0.6 &lt; 1，故收敛；x<sup>(1)</sup> = (1.2, 0.4)<sup>T</sup>，x<sup>(2)</sup> = (1.12, 0.64)<sup>T</sup>。</p></div></div>
+<div class="arow"><b>六、</b><div><p>〔官方〕把 [0, 0.72] 6 等分（h = 0.12），用复化 Simpson：
+S<sub>3</sub> = h/3 · [f<sub>0</sub> + f<sub>6</sub> + 4(f<sub>1</sub> + f<sub>3</sub> + f<sub>5</sub>) + 2(f<sub>2</sub> + f<sub>4</sub>)]
+= 0.12/3 × [0 + 0.848528 + 4×(0.34641 + 0.6 + 0.774597) + 2×(0.489898 + 0.69282)] = 0.40391968。
+在 [0.72, 0.84] 上用梯形公式：T = 0.12/2 × [0.848528 + 0.916515] = 0.10590258；
+在 [0.84, 1] 上用梯形公式：T′ = 0.16/2 × [0.916515 + 1] = 0.1533212。
+故 ∫<sub>0</sub><sup>1</sup> f(x) dx ≈ S<sub>3</sub> + T + T′ = 0.40391968 + 0.10590258 + 0.1533212 = 0.66314346 ≈ 0.6631。</p></div></div>
+<div class="arow"><b>七、</b><div><p>〔官方〕由改进 Euler 公式（f(x, y) = x<sup>2</sup> + x − y）：
+ȳ<sub>n+1</sub> = y<sub>n</sub> + h(x<sub>n</sub><sup>2</sup> + x<sub>n</sub> − y<sub>n</sub>)，
+y<sub>n+1</sub> = y<sub>n</sub> + (h/2)·{x<sub>n</sub><sup>2</sup> + x<sub>n</sub> − y<sub>n</sub> + x<sub>n+1</sub><sup>2</sup> + x<sub>n+1</sub> − [y<sub>n</sub> + h(x<sub>n</sub><sup>2</sup> + x<sub>n</sub> − y<sub>n</sub>)]}
+= (1 − h + h<sup>2</sup>/2)y<sub>n</sub> + h(1 − h)/2 · (x<sub>n</sub><sup>2</sup> + x<sub>n</sub>) + (h/2)(x<sub>n+1</sub><sup>2</sup> + x<sub>n+1</sub>)。
+取 h = 0.1，得 y<sub>n+1</sub> = 0.905y<sub>n</sub> + 0.045(x<sub>n</sub><sup>2</sup> + x<sub>n</sub>) + 0.05(x<sub>n+1</sub><sup>2</sup> + x<sub>n+1</sub>)。
+y<sub>1</sub> = 0.905×0 + 0.045×0 + 0.05×(0.1<sup>2</sup> + 0.1) = 0.0055；
+y<sub>2</sub> = 0.905×0.0055 + 0.045×(0.1<sup>2</sup> + 0.1) + 0.05×(0.2<sup>2</sup> + 0.2) = 0.0049775 + 0.00495 + 0.012 = 0.0219275。
+准确解 y = −e<sup>−x</sup> + x<sup>2</sup> − x + 1，y(0.2) = 0.0212692469，误差 = 0.0219275 − 0.0212692469 ≈ 0.00065825。</p></div></div>
+</div>
+
+</div>
 </body></html>
