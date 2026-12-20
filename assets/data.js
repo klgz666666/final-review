@@ -1,6 +1,6 @@
 window.SITE = {
   "school": "西南石油大学",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "courses": [
     {
       "id": "ode",

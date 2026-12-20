@@ -420,6 +420,7 @@
 
   function qlistHTML(c, qs) {
     var st = getState(c.id);
+    var fg = window.PREDICT_FIGS && window.PREDICT_FIGS[c.id];
     return qs.map(function (q, i) {
       var a = st[i];
       var isWork = q.type === 'work';
@@ -427,9 +428,19 @@
       var kp = q.kp ? '<span class="qkp">' + fmt(q.kp) + '</span>' : '';
       var ans = '', res = '';
 
+      var figData = q.fig ? { svg: q.fig, cap: q.figCap } : (fg && fg[i]);
+      var fig = figData && figData.svg
+        ? '<figure class="qfig">' + figData.svg + (figData.cap ? '<figcaption>' + esc(figData.cap) + '</figcaption>' : '') + '</figure>'
+        : '';
+
       if (isWork) {
         if (a && a.revealed) {
-          res = '<div class="qres sol"><b>参考解答</b><div class="sol-body">' + fmt(q.answer) + '</div></div>';
+          if (a.open === false) {
+            ans = '<div class="workbtn"><button type="button" class="reveal" data-act="reveal" data-i="' + i + '">展开参考解答</button></div>';
+          } else {
+            res = '<div class="qres sol"><b>参考解答</b><div class="sol-body">' + fmt(q.answer) + '</div>' +
+              '<div class="workbtn"><button type="button" class="reveal close" data-act="reveal" data-i="' + i + '">收起参考解答</button></div></div>';
+          }
         } else {
           ans = '<div class="workbtn"><button type="button" class="reveal" data-act="reveal" data-i="' + i + '">查看参考解答</button></div>';
         }
@@ -462,7 +473,7 @@
       return '<article class="q" id="pq-' + i + '" data-q="' + i + '">' +
         '<div class="qhead"><span class="qno">' + pad(i + 1) + '</span><span class="qtype">' + typeLabel + '</span>' + kp + '</div>' +
         '<p class="qtext">' + fmt(q.q) + '</p>' +
-        ans + res +
+        fig + ans + res +
       '</article>';
     }).join('');
   }
@@ -668,11 +679,18 @@
       announce(ok ? '回答正确' : '回答错误，正确答案已显示在题目下方');
     } else if (act === 'reveal') {
       var ri = +t.getAttribute('data-i');
-      if (st[ri]) return;
-      st[ri] = { val: '', ok: false, revealed: true };
-      setState(id, st);
+      var prev = st[ri];
+      if (!prev || !prev.revealed) {
+        st[ri] = { val: '', ok: false, revealed: true };
+        setState(id, st);
+        announce('已显示参考解答');
+      } else {
+        var willOpen = prev.open === false;
+        prev.open = willOpen;
+        setState(id, st);
+        announce(willOpen ? '已展开参考解答' : '已收起参考解答');
+      }
       refreshQuiz();
-      announce('已显示参考解答');
     } else if (act === 'reset') {
       setState(id, {});
       refreshQuiz();

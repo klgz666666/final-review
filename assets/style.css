@@ -953,6 +953,20 @@ main { padding: 34px 0 76px; min-height: 68vh; }
   transition: background .12s;
 }
 .reveal:hover { background: var(--accent-soft); }
+.reveal.close { color: var(--muted); border-color: var(--line); }
+.reveal.close:hover { color: var(--ink); background: var(--paper); border-color: var(--faint); }
+
+/* 预测题配图（内联 SVG，随主题变量走） */
+.qfig {
+  margin: 12px 0 2px;
+  padding: 12px 14px 10px;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.qfig svg { display: block; width: 100%; height: auto; }
+.qfig figcaption { margin-top: 6px; font-size: 12px; line-height: 1.7; color: var(--muted); }
 
 .qres {
   margin-top: 10px;
